@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Workers static assets — Angular browser/prerender output
+  "name": "portfolio",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist/protfolio_1/browser",
+    "not_found_handling": "single-page-application"
+  }
+  // Later (Phase 7 contact Worker):
+  // "main": "./workers/contact.ts",
+  // "assets": { "binding": "ASSETS", "run_worker_first": ["/api/*"] }
+}
