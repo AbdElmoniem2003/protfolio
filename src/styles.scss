@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/variables';
+@use 'styles/animations';
+@use 'styles/base';
+
+@import '@fontsource-variable/syne/wght.css';
+@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/noto-sans-arabic/wght.css';
+@import 'devicon/devicon.min.css';

@@ -1,0 +1,48 @@
+<section class="section page">
+  <div class="container contact">
+    <div appReveal>
+      <h1 class="page-title">Contact</h1>
+      <p class="page-lead">
+        Prefer email or LinkedIn. The form opens your mail client for now — a Worker endpoint can replace it later.
+      </p>
+
+      <div class="contact__channels">
+        @for (social of socials; track social.label) {
+          <a class="channel" [href]="social.url" target="_blank" rel="noopener noreferrer">
+            @if (social.icon) {
+              <i [class]="social.icon" aria-hidden="true"></i>
+            } @else {
+              <span class="channel__mail" aria-hidden="true">@</span>
+            }
+            <span>{{ social.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <form class="form" appReveal (submit)="submit($event)">
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" [ngModel]="name()" (ngModelChange)="name.set($event)" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" required />
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea
+          name="message"
+          rows="5"
+          [ngModel]="message()"
+          (ngModelChange)="message.set($event)"
+          required
+        ></textarea>
+      </label>
+      <button type="submit" class="btn btn--primary">Send message</button>
+      @if (submitted()) {
+        <p class="form__note">Opening your email client…</p>
+      }
+    </form>
+  </div>
+</section>

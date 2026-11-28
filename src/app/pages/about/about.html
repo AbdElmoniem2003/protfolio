@@ -1,0 +1,38 @@
+<section class="section page">
+  <div class="container about">
+    <div class="about__copy" appReveal>
+      <h1 class="page-title">About</h1>
+      <p class="page-lead">{{ profile.title }} · {{ profile.location }}</p>
+
+      @for (paragraph of profile.about; track paragraph) {
+        <p class="about__p">{{ paragraph }}</p>
+      }
+
+      <div class="about__actions">
+        @if (profile.cvUrl) {
+          <a class="btn btn--primary" [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer">
+            Download CV
+          </a>
+        } @else {
+          <button type="button" class="btn btn--primary" disabled title="CV link coming soon">
+            Download CV
+          </button>
+        }
+        <a routerLink="/contact" class="btn btn--ghost">Contact</a>
+      </div>
+
+      <div class="about__socials">
+        @for (social of socials; track social.label) {
+          <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>
+        }
+      </div>
+    </div>
+
+    <div class="about__visual" appReveal>
+      <app-image-placeholder label="Portrait" aspect="4 / 5" />
+      @if (profile.openToWork) {
+        <span class="badge badge--open about__badge">Open to work</span>
+      }
+    </div>
+  </div>
+</section>

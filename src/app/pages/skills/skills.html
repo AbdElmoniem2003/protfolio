@@ -1,0 +1,46 @@
+<section class="section page">
+  <div class="container">
+    <h1 class="page-title">Skills</h1>
+    <p class="page-lead">
+      Grouped by how I use them day to day. Learning badges mark tools I’m actively leveling up.
+    </p>
+
+    @if (learning.length) {
+      <aside class="learning" appReveal>
+        <h2>Currently learning</h2>
+        <p>
+          Deepening
+          @for (skill of learning; track skill.name; let last = $last) {
+            <strong>{{ skill.name }}</strong>@if (!last) {<span> and </span>}
+          }
+          so deployments stay as intentional as the product code.
+        </p>
+      </aside>
+    }
+
+    @for (group of groups(); track group.category) {
+      <section class="group" appReveal>
+        <h2>{{ group.label }}</h2>
+        <div class="group__grid">
+          @for (skill of group.skills; track skill.name; let i = $index) {
+            <div class="skill" appReveal [appRevealDelay]="i * 30">
+              <div class="skill__icon">
+                @if (skill.icon) {
+                  <i [class]="skill.icon" aria-hidden="true"></i>
+                } @else {
+                  <span>{{ skill.abbr }}</span>
+                }
+              </div>
+              <div class="skill__meta">
+                <p>{{ skill.name }}</p>
+                @if (skill.status === 'learning') {
+                  <span class="badge badge--learning">Learning</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</section>

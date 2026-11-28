@@ -1,0 +1,199 @@
+<section
+  class="hero"
+  data-section="home"
+  (mouseenter)="pause()"
+  (mouseleave)="resume()"
+  (focusin)="pause()"
+  (focusout)="resume()"
+>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__stage">
+    <div class="hero__track" [style.transform]="'translateX(-' + activeIndex() * 100 + '%)'">
+      @for (slide of slides(); track $index; let i = $index) {
+        <article class="hero__slide" [attr.aria-hidden]="activeIndex() !== i">
+          @if (slide.kind === 'intro') {
+            <div class="folder" appTilt>
+              <div class="folder__tab">Portfolio · {{ profile.title }}</div>
+              <div class="folder__body">
+                <div class="folder__top">
+                  @if (profile.openToWork) {
+                    <span class="badge badge--open">Open to work</span>
+                  }
+                  <span class="folder__year">{{ careerStartYear }}–now</span>
+                </div>
+
+                <p class="folder__eyebrow">{{ profile.location }}</p>
+                <h1 class="folder__title">{{ profile.name }}</h1>
+                <p class="folder__role">
+                  <span class="folder__typed">{{ typedRole() }}</span><span class="folder__caret" aria-hidden="true"></span>
+                </p>
+                <p class="folder__value">{{ profile.valueStatement }}</p>
+
+                <div class="folder__actions">
+                  <a routerLink="/projects" class="btn btn--primary">View projects</a>
+                  @if (profile.cvUrl) {
+                    <a class="btn btn--ghost" [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer">
+                      Download CV
+                    </a>
+                  } @else {
+                    <button type="button" class="btn btn--ghost" disabled title="CV link coming soon">
+                      Download CV
+                    </button>
+                  }
+                </div>
+
+                <div class="folder__portrait">
+                  <app-image-placeholder label="Photo" aspect="4 / 5" />
+                </div>
+              </div>
+            </div>
+          } @else {
+            <div class="folder folder--project" appTilt>
+              <div class="folder__tab">Featured project</div>
+              <div class="folder__body">
+                <p class="folder__eyebrow">0{{ i }} / Featured</p>
+                <h2 class="folder__title">{{ slide.title }}</h2>
+                <p class="folder__value">{{ slide.desc }}</p>
+                <div class="folder__tags">
+                  @for (tag of slide.tags.slice(0, 4); track tag) {
+                    <span class="badge badge--mono">{{ tag }}</span>
+                  }
+                </div>
+                <div class="folder__actions">
+                  <a class="btn btn--primary" [routerLink]="['/projects', slide.slug]">Case study</a>
+                  <a class="btn btn--ghost" [href]="slide.link" target="_blank" rel="noopener noreferrer">
+                    Open live
+                  </a>
+                </div>
+              </div>
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="hero__controls">
+      <button type="button" class="hero__arrow" (click)="prev()" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+
+      <div class="hero__dots" role="tablist" aria-label="Hero slides">
+        @for (slide of slides(); track $index; let i = $index) {
+          <button
+            type="button"
+            class="hero__dot"
+            role="tab"
+            [class.is-active]="activeIndex() === i"
+            [attr.aria-selected]="activeIndex() === i"
+            [attr.aria-label]="'Go to slide ' + (i + 1)"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+
+      <button type="button" class="hero__arrow" (click)="next()" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="stats section" data-section="stats" appReveal>
+  <div class="container stats__grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stats__item">
+        <p class="stats__value" [appCountUp]="stat.value"></p>
+        <p class="stats__label">{{ stat.label }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section projects-teaser" data-section="projects" appReveal>
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <p>Proof first — the three projects recruiters should see before the rest.</p>
+    </div>
+
+    <div class="featured-grid">
+      @for (project of featured; track project.slug; let i = $index) {
+        <a
+          class="featured-card"
+          [routerLink]="['/projects', project.slug]"
+          appTilt
+          appReveal
+          [appRevealDelay]="i * 80"
+        >
+          <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+          <div class="featured-card__body">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.desc }}</p>
+            <span class="featured-card__cta">View case study →</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="more-row" appReveal>
+      <h3 class="more-row__title">More projects</h3>
+      <div class="more-row__list">
+        @for (project of moreProjects; track project.slug) {
+          <a class="more-chip" [routerLink]="['/projects', project.slug]">
+            <span>{{ project.title }}</span>
+            <span class="more-chip__cat">{{ project.category }}</span>
+          </a>
+        }
+      </div>
+      <a routerLink="/projects" class="btn btn--soft">Browse all projects</a>
+    </div>
+  </div>
+</section>
+
+<section class="section skills-teaser" data-section="skills" appReveal>
+  <div class="container skills-teaser__inner">
+    <div>
+      <h2>Skills at a glance</h2>
+      <p>Angular, Ionic, NestJS and the surrounding stack I use to ship.</p>
+      <a routerLink="/skills" class="btn btn--ghost">Full skills grid</a>
+    </div>
+    <div class="skills-teaser__icons">
+      @for (skill of skillTeaser; track skill.name; let i = $index) {
+        <div class="skill-icon" appReveal [appRevealDelay]="i * 40" [title]="skill.name">
+          <i [class]="skill.icon" aria-hidden="true"></i>
+          <span>{{ skill.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section exp-teaser" data-section="experience" appReveal>
+  <div class="container exp-teaser__card">
+    <div>
+      <p class="exp-teaser__meta">{{ experience.start }} — {{ experience.end }}</p>
+      <h2>{{ experience.role }} · {{ experience.company }}</h2>
+      <p>{{ experience.bullets[0] }}</p>
+      <p class="exp-teaser__second">{{ experience.bullets[1] }}</p>
+    </div>
+    <a routerLink="/experience" class="btn btn--primary">Full timeline</a>
+  </div>
+</section>
+
+<section class="section cta" data-section="contact" appReveal>
+  <div class="container cta__inner">
+    <h2>Let’s build something solid.</h2>
+    <p>Open to full-stack roles where mobile products and secure APIs both matter.</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" [href]="email.url">Email me</a>
+      <a class="btn btn--ghost" [href]="linkedIn.url" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a routerLink="/contact" class="btn btn--soft">Contact page</a>
+    </div>
+  </div>
+</section>

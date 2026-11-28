@@ -1,0 +1,52 @@
+<section class="section page">
+  <div class="container narrow">
+    <h1 class="page-title">Experience</h1>
+    <p class="page-lead">Roles, education, and languages — skim the top bullets, expand when you want depth.</p>
+
+    <div class="timeline" appReveal>
+      @for (job of experience; track job.company) {
+        <article class="timeline__item">
+          <div class="timeline__rail" aria-hidden="true"></div>
+          <div class="timeline__card">
+            <p class="timeline__meta">{{ job.start }} — {{ job.end }} · {{ job.location }}</p>
+            <h2>{{ job.role }}</h2>
+            <p class="timeline__company">{{ job.company }}</p>
+            <ul>
+              @for (bullet of firstBullets(); track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+            @if (hasMore) {
+              <button type="button" class="btn btn--soft" (click)="ui.toggleExperienceExpanded()">
+                {{ ui.experienceExpanded() ? 'Show less' : 'Show more' }}
+              </button>
+            }
+          </div>
+        </article>
+      }
+
+      @for (edu of education; track edu.school) {
+        <article class="timeline__item">
+          <div class="timeline__rail" aria-hidden="true"></div>
+          <div class="timeline__card">
+            <p class="timeline__meta">Expected {{ edu.expected }}</p>
+            <h2>{{ edu.degree }}</h2>
+            <p class="timeline__company">{{ edu.school }} · {{ edu.faculty }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <section class="langs" appReveal>
+      <h2>Languages</h2>
+      <div class="langs__grid">
+        @for (lang of languages; track lang.name) {
+          <div class="langs__item">
+            <p>{{ lang.name }}</p>
+            <span>{{ lang.level }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</section>

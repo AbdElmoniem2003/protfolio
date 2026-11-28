@@ -1,0 +1,113 @@
+@if (project(); as project) {
+  <article class="section page">
+    <div class="container narrow">
+      <header class="header" appReveal>
+        <div class="header__tags">
+          @for (tag of project.tags ?? []; track tag) {
+            <span class="badge badge--mono">{{ tag }}</span>
+          }
+        </div>
+        <h1 class="page-title">{{ project.title }}</h1>
+        <p class="page-lead">{{ project.desc }}</p>
+        <div class="header__actions">
+          <a class="btn btn--primary" [href]="project.link" target="_blank" rel="noopener noreferrer">
+            Live / store
+          </a>
+          @if (project.repo) {
+            <a class="btn btn--ghost" [href]="project.repo" target="_blank" rel="noopener noreferrer">
+              Repository
+            </a>
+          }
+          <a routerLink="/projects" class="btn btn--soft">All projects</a>
+        </div>
+      </header>
+
+      @if (project.overview) {
+        <section class="block" appReveal>
+          <h2>Overview</h2>
+          <p>{{ project.overview }}</p>
+        </section>
+      }
+
+      @if (project.role) {
+        <section class="block" appReveal>
+          <h2>My role</h2>
+          <p>{{ project.role }}</p>
+        </section>
+      }
+
+      @if (project.features?.length) {
+        <section class="block" appReveal>
+          <h2>Key features</h2>
+          <ul>
+            @for (feature of project.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (stackSkills().length) {
+        <section class="block" appReveal>
+          <h2>Tech stack</h2>
+          <div class="stack">
+            @for (skill of stackSkills(); track skill.name) {
+              <div class="stack__item">
+                @if (skill.icon) {
+                  <i [class]="skill.icon" aria-hidden="true"></i>
+                } @else {
+                  <span class="stack__abbr">{{ skill.abbr }}</span>
+                }
+                <span>{{ skill.name }}</span>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      @if (project.highlights?.length) {
+        <section class="block" appReveal>
+          <h2>Technical highlights</h2>
+          <ul>
+            @for (item of project.highlights; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="block" appReveal>
+        <h2>Screenshots</h2>
+        <div class="gallery">
+          <app-image-placeholder label="Screenshot 1" aspect="16 / 10" />
+          <app-image-placeholder label="Screenshot 2" aspect="16 / 10" />
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation" appReveal>
+        @if (prev(); as prevProject) {
+          <a [routerLink]="['/projects', prevProject.slug]" class="pager__link">
+            <span>Previous</span>
+            <strong>{{ prevProject.title }}</strong>
+          </a>
+        } @else {
+          <span></span>
+        }
+        @if (next(); as nextProject) {
+          <a [routerLink]="['/projects', nextProject.slug]" class="pager__link pager__link--next">
+            <span>Next</span>
+            <strong>{{ nextProject.title }}</strong>
+          </a>
+        }
+      </nav>
+    </div>
+  </article>
+} @else {
+  <section class="section page">
+    <div class="container">
+      <h1 class="page-title">Project not found</h1>
+      <p class="page-lead">That case study does not exist (or was removed).</p>
+      <a routerLink="/projects" class="btn btn--primary">Back to projects</a>
+    </div>
+  </section>
+}

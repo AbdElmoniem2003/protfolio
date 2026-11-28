@@ -1,0 +1,47 @@
+<section class="section page">
+  <div class="container">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lead">
+      Mobile storefronts, edge web apps, and secure backends — filter by what you want to review.
+    </p>
+
+    <div class="filters" role="tablist" aria-label="Project filters">
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          class="filters__chip"
+          role="tab"
+          [class.is-active]="selected() === filter.id"
+          [attr.aria-selected]="selected() === filter.id"
+          (click)="setFilter(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="grid">
+      @for (project of filtered(); track project.slug; let i = $index) {
+        <a
+          class="card"
+          [routerLink]="['/projects', project.slug]"
+          appTilt
+          appReveal
+          [appRevealDelay]="i * 50"
+        >
+          <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="badge badge--mono">{{ project.category }}</span>
+              @if (project.featured) {
+                <span class="badge badge--open">Featured</span>
+              }
+            </div>
+            <h2>{{ project.title }}</h2>
+            <p>{{ project.desc }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

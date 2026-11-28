@@ -1,0 +1,127 @@
+export interface Experience {
+  role: string;
+  company: string;
+  location: string;
+  start: string;
+  end: string | 'Present';
+  bullets: string[];
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  faculty: string;
+  expected: string;
+}
+
+export interface SocialLink {
+  label: string;
+  url: string;
+  icon: string;
+}
+
+export interface LanguageSkill {
+  name: string;
+  level: string;
+}
+
+export interface Stat {
+  label: string;
+  value: string;
+}
+
+export interface Profile {
+  name: string;
+  shortName: string;
+  title: string;
+  roles: string[];
+  valueStatement: string;
+  openToWork: boolean;
+  email: string;
+  location: string;
+  cvUrl: string;
+  about: string[];
+}
+
+//   ###############################################################################
+
+export const PROFILE: Profile = {
+  name: 'Abdelmoniem Ibrahim',
+  shortName: 'Abdelmoniem',
+  title: 'Full-Stack Developer',
+  roles: ['Angular Developer', 'NestJS Engineer', 'Ionic Developer'],
+  valueStatement:
+    'I ship end-to-end products — from Play Store mobile apps to secure, maintainable REST APIs.',
+  openToWork: true,
+  email: 'elmoniemabd0@gmail.com',
+  location: 'Mansoura, Egypt',
+  cvUrl: '', // paste CV URL later — Download button enables when set
+  about: [
+    'I am a product-minded full-stack engineer who cares about the whole path from idea to release. At MDSoft I build e-commerce experiences with Angular, Ionic and Capacitor, and the NestJS/Express APIs that keep them reliable in production.',
+    'What I care about most is secure, maintainable systems: clear modules, hardened endpoints, thoughtful auth, and UIs that stay fast for real users. I like owning problems end-to-end — architecture, implementation, and the last mile of polish.',
+    'I am currently open to work and looking for teams where I can keep shipping mobile and backend products that feel solid in production.',
+  ],
+};
+
+export const EXPERIENCE: Experience[] = [
+  {
+    role: 'Full-Stack Developer',
+    company: 'MDSoft',
+    location: 'Mansoura, Egypt',
+    start: 'Jul 2024',
+    end: 'Present',
+    bullets: [
+      'Built 4 e-commerce web and mobile applications with Angular, TypeScript, Ionic and Capacitor from a single codebase, delivering responsive interfaces across mobile, tablet and desktop.',
+      'Developed reusable, modular UI components and feature-based architectures that keep large applications maintainable and easy to extend.',
+      'Designed and built REST APIs with Node.js, NestJS and Express.js on MongoDB and Mongoose to power the front-end applications.',
+      'Integrated APIs through Angular services, HTTP interceptors and RxJS, with JWT authentication, refresh-token rotation and centralized error handling.',
+      'Hardened backend services with request validation, input sanitization, rate limiting and security headers against NoSQL injection, XSS and abuse.',
+      'Tested features manually and debugged issues across the front-end and API layers to catch functional and user-flow bugs before release.',
+      'Collaborated through Git-based workflows, pull requests, code reviews and feature integration.',
+    ],
+  },
+];
+
+export const EDUCATION: Education[] = [
+  {
+    degree: 'B.S. in Electronics & Communications Engineering',
+    school: 'Zagazig University',
+    faculty: 'Faculty of Engineering',
+    expected: '2027',
+  },
+];
+
+export const LANGUAGES: LanguageSkill[] = [
+  { name: 'Arabic', level: 'Native' },
+  { name: 'English', level: 'Intermediate (actively improving)' },
+];
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    label: 'LinkedIn',
+    url: 'https://linkedin.com/in/abdelmoniem03',
+    icon: 'devicon-linkedin-plain',
+  },
+  {
+    label: 'GitHub',
+    url: 'https://github.com/AbdElmoniem2003',
+    icon: 'devicon-github-original',
+  },
+  {
+    label: 'Bitbucket',
+    url: 'https://bitbucket.org/tasks2003',
+    icon: 'devicon-bitbucket-original',
+  },
+  {
+    label: 'Email',
+    url: 'mailto:elmoniemabd0@gmail.com',
+    icon: '',
+  },
+];
+
+export const STATS: Stat[] = [
+  { label: 'Years of experience', value: '2+' },
+  { label: 'E-commerce apps delivered', value: '4' },
+  { label: 'Live on Google Play', value: '4' },
+  { label: 'API feature modules', value: '10+' },
+];

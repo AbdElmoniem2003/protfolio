@@ -1,0 +1,17 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <p class="footer__name">{{ profile.name }}</p>
+      <p class="footer__meta">{{ profile.title }} · {{ profile.location }}</p>
+    </div>
+
+    <div class="footer__links">
+      @for (social of socials; track social.label) {
+        <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>
+      }
+      <a routerLink="/contact">Contact</a>
+    </div>
+
+    <p class="footer__copy">© {{ year }} {{ profile.shortName }}. Built with Angular.</p>
+  </div>
+</footer>

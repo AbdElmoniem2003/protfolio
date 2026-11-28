@@ -1,0 +1,42 @@
+@use '../../../../styles/mixins' as *;
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-10);
+  background: color-mix(in srgb, var(--color-bg-elevated) 55%, transparent);
+}
+
+.footer__inner {
+  @include container;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-weight: 670;
+  letter-spacing: var(--tracking-tight);
+}
+
+.footer__meta,
+.footer__copy {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
