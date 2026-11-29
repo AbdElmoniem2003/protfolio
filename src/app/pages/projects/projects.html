@@ -22,25 +22,22 @@
 
     <div class="grid">
       @for (project of filtered(); track project.slug; let i = $index) {
-        <a
-          class="card"
-          [routerLink]="['/projects', project.slug]"
-          appTilt
-          appReveal
-          [appRevealDelay]="i * 50"
-        >
-          <app-image-placeholder [label]="project.title" aspect="16 / 10" />
-          <div class="card__body">
-            <div class="card__meta">
-              <span class="badge badge--mono">{{ project.category }}</span>
-              @if (project.featured) {
-                <span class="badge badge--open">Featured</span>
-              }
+        <article class="card" appTilt appReveal [appRevealDelay]="i * 50">
+          <a class="card__link" [routerLink]="['/projects', project.slug]">
+            <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+            <div class="card__body">
+              <div class="card__meta">
+                <span class="badge badge--mono">{{ project.category }}</span>
+                @if (project.featured) {
+                  <span class="badge badge--open">Featured</span>
+                }
+              </div>
+              <h2>{{ project.title }}</h2>
+              <p>{{ project.desc }}</p>
             </div>
-            <h2>{{ project.title }}</h2>
-            <p>{{ project.desc }}</p>
-          </div>
-        </a>
+          </a>
+          <app-project-actions [project]="project" liveTone="ghost" />
+        </article>
       }
     </div>
   </div>

@@ -1,0 +1,14 @@
+@if (liveUrl() || repoUrl()) {
+  <div class="project-actions">
+    @if (liveUrl(); as live) {
+      <a [class]="liveClass()" [href]="live" target="_blank" rel="noopener noreferrer">
+        {{ liveLabel() }}
+      </a>
+    }
+    @if (repoUrl(); as repo) {
+      <a [class]="repoClass()" [href]="repo" target="_blank" rel="noopener noreferrer">
+        View repository
+      </a>
+    }
+  </div>
+}

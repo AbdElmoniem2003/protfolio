@@ -1,7 +1,9 @@
-import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PROFILE, SOCIAL_LINKS } from '../../core/shared';
+import { SITE_NAME } from '../../core/config/site';
+import { SeoService } from '../../core/services/seo.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 
 @Component({
@@ -11,8 +13,9 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
-export class ContactPage {
+export class ContactPage implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly seo = inject(SeoService);
 
   readonly profile = PROFILE;
   readonly socials = SOCIAL_LINKS;
@@ -21,6 +24,15 @@ export class ContactPage {
   readonly email = signal('');
   readonly message = signal('');
   readonly submitted = signal(false);
+
+  ngOnInit(): void {
+    this.seo.set({
+      title: `Contact — ${SITE_NAME}`,
+      description:
+        'Contact Abdelmoniem Ibrahim about Angular, Ionic or NestJS roles. Use the form, email or LinkedIn — currently open to full-stack work.',
+      path: '/contact',
+    });
+  }
 
   submit(event: Event): void {
     event.preventDefault();

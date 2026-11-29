@@ -134,7 +134,7 @@
 }
 
 .nav__drawer {
-  position: absolute;
+  position: fixed;
   inset-inline: 0;
   top: 100%;
   padding: var(--space-4) var(--section-pad-x) var(--space-6);
@@ -147,11 +147,19 @@
     opacity var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
 
-  &.is-open {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
+    
+    &.is-open {
+      opacity: 1;
+      transform: translate(-100% , 0) !important;
+      pointer-events: auto;
+      width: 25% !important;
+      inset-inline-start: 100%;
+      border-radius: 0 0 1em 1em;
+    }
+    &#mobile-drawer{
+      transform: translate(-100% , -100%);
+      // inset-inline-start: 100%;
+    }
 
   @media (min-width: 960px) {
     display: none;

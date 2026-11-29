@@ -27,9 +27,17 @@ export const SKILL_CATEGORY_LABELS: Record<SkillCategory, string> = {
   concepts: 'Concepts',
 };
 
+/*
+ * Icon notes (checked against the devicons/devicon repository):
+ * - Classes WITHOUT "colored" take the surrounding text color, so they stay visible in
+ *   both dark and light themes (used for brands whose own color is black, white or very dark).
+ * - Angular uses "devicon-angular-*" (the current logo). "devicon-angularjs-*" is the old AngularJS logo.
+ * - No Devicon icon exists for: Prettier, Stripe, Zod, BullMQ, Cloudinary, State Management,
+ *   API Security, CI/CD and the general concepts, so those use the `abbr` fallback.
+ */
 export const SKILLS: Skill[] = [
   // Front-end
-  { name: 'Angular', category: 'frontend', icon: 'devicon-angularjs-plain colored', abbr: 'NG', status: 'proficient' },
+  { name: 'Angular', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'NG', status: 'proficient' },
   { name: 'Angular Material', category: 'frontend', icon: 'devicon-angularmaterial-plain colored', abbr: 'AM', status: 'proficient' },
   { name: 'TypeScript', category: 'frontend', icon: 'devicon-typescript-plain colored', abbr: 'TS', status: 'proficient' },
   { name: 'JavaScript (ES6+)', category: 'frontend', icon: 'devicon-javascript-plain colored', abbr: 'JS', status: 'proficient' },
@@ -38,24 +46,24 @@ export const SKILLS: Skill[] = [
   { name: 'SCSS', category: 'frontend', icon: 'devicon-sass-original colored', abbr: 'SCSS', status: 'proficient' },
   { name: 'Bootstrap', category: 'frontend', icon: 'devicon-bootstrap-plain colored', abbr: 'BS', status: 'proficient' },
   { name: 'RxJS', category: 'frontend', icon: 'devicon-rxjs-plain colored', abbr: 'RX', status: 'proficient' },
-  { name: 'Angular Signals', category: 'frontend', icon: '', abbr: 'SIG', status: 'proficient' },
+  { name: 'Angular Signals', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'SIG', status: 'proficient' },
   { name: 'State Management', category: 'frontend', icon: '', abbr: 'SM', status: 'proficient' },
-  { name: 'Reactive Forms', category: 'frontend', icon: '', abbr: 'RF', status: 'proficient' },
-  { name: 'Signal Forms', category: 'frontend', icon: '', abbr: 'SF', status: 'proficient' },
-  { name: 'HTTP Interceptors', category: 'frontend', icon: '', abbr: 'INT', status: 'proficient' },
+  { name: 'Reactive Forms', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'RF', status: 'proficient' },
+  { name: 'Signal Forms', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'SF', status: 'proficient' },
+  { name: 'HTTP Interceptors', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'INT', status: 'proficient' },
 
   // Mobile
   { name: 'Ionic', category: 'mobile', icon: 'devicon-ionic-original colored', abbr: 'ION', status: 'proficient' },
   { name: 'Capacitor', category: 'mobile', icon: 'devicon-capacitor-plain colored', abbr: 'CAP', status: 'proficient' },
-  { name: 'Push & Local Notifications', category: 'mobile', icon: '', abbr: 'PN', status: 'proficient' },
+  { name: 'Push & Local Notifications', category: 'mobile', icon: 'devicon-capacitor-plain colored', abbr: 'PN', status: 'proficient' },
 
   // Back-end
   { name: 'Node.js', category: 'backend', icon: 'devicon-nodejs-plain colored', abbr: 'NODE', status: 'proficient' },
   { name: 'NestJS', category: 'backend', icon: 'devicon-nestjs-original colored', abbr: 'NEST', status: 'proficient' },
   { name: 'Express.js', category: 'backend', icon: 'devicon-express-original', abbr: 'EXP', status: 'proficient' },
-  { name: 'RESTful APIs', category: 'backend', icon: '', abbr: 'API', status: 'proficient' },
+  { name: 'RESTful APIs', category: 'backend', icon: 'devicon-swagger-plain colored', abbr: 'API', status: 'proficient' },
   { name: 'WebSockets / Socket.IO', category: 'backend', icon: 'devicon-socketio-original', abbr: 'WS', status: 'proficient' },
-  { name: 'JWT & Refresh Tokens', category: 'backend', icon: '', abbr: 'JWT', status: 'proficient' },
+  { name: 'JWT & Refresh Tokens', category: 'backend', icon: 'devicon-jwt-plain', abbr: 'JWT', status: 'proficient' },
   { name: 'BullMQ', category: 'backend', icon: '', abbr: 'BMQ', status: 'proficient' },
   { name: 'Zod Validation', category: 'backend', icon: '', abbr: 'ZOD', status: 'proficient' },
   { name: 'Stripe', category: 'backend', icon: '', abbr: 'STR', status: 'proficient' },
@@ -65,13 +73,13 @@ export const SKILLS: Skill[] = [
 
   // Databases & caching
   { name: 'MongoDB', category: 'database', icon: 'devicon-mongodb-plain colored', abbr: 'MDB', status: 'proficient' },
-  { name: 'Mongoose', category: 'database', icon: '', abbr: 'MGS', status: 'proficient' },
+  { name: 'Mongoose', category: 'database', icon: 'devicon-mongoose-original', abbr: 'MGS', status: 'proficient' },
   { name: 'Redis', category: 'database', icon: 'devicon-redis-plain colored', abbr: 'RDS', status: 'proficient' },
 
   // DevOps
   { name: 'Docker', category: 'devops', icon: 'devicon-docker-plain colored', abbr: 'DOC', status: 'learning' },
   { name: 'CI/CD', category: 'devops', icon: '', abbr: 'CI/CD', status: 'learning' },
-  { name: 'Cloudflare Workers', category: 'devops', icon: 'devicon-cloudflare-plain colored', abbr: 'CF', status: 'proficient' },
+  { name: 'Cloudflare Workers', category: 'devops', icon: 'devicon-cloudflareworkers-plain colored', abbr: 'CF', status: 'proficient' },
   { name: 'Software Deployment', category: 'devops', icon: '', abbr: 'DEP', status: 'proficient' },
 
   // Tools & testing
@@ -83,7 +91,7 @@ export const SKILLS: Skill[] = [
   // { name: 'Jest', category: 'tools', icon: 'devicon-jest-plain colored', abbr: 'JEST', status: 'proficient' },
   // { name: 'Vitest', category: 'tools', icon: 'devicon-vitest-plain colored', abbr: 'VT', status: 'proficient' },
   // { name: 'ESLint', category: 'tools', icon: 'devicon-eslint-original colored', abbr: 'ESL', status: 'proficient' },
-  { name: 'Prettier', category: 'tools', icon: 'devicon-prettier-plain', abbr: 'PRT', status: 'proficient' },
+  { name: 'Prettier', category: 'tools', icon: '', abbr: 'PRT', status: 'proficient' },
 
   // Concepts
   { name: 'OOP', category: 'concepts', icon: '', abbr: 'OOP', status: 'proficient' },

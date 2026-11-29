@@ -16,11 +16,14 @@
   font-size: var(--text-sm);
   @include focus-ring;
 
-  &.is-active,
-  &:hover {
+  &.is-active {
     color: var(--color-text);
     border-color: var(--color-accent);
     background: var(--color-accent-muted);
+  }
+  
+  &:hover {
+  background: var(--color-accent-hover);
   }
 }
 
@@ -44,7 +47,6 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
-  text-decoration: none;
   @include hover-lift;
 
   h2 {
@@ -56,6 +58,13 @@
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
+}
+
+.card__link {
+  display: grid;
+  gap: var(--space-4);
+  text-decoration: none;
+  color: inherit;
 }
 
 .card__meta {

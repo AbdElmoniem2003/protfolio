@@ -33,19 +33,13 @@
 
                 <div class="folder__actions">
                   <a routerLink="/projects" class="btn btn--primary">View projects</a>
-                  @if (profile.cvUrl) {
-                    <a class="btn btn--ghost" [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer">
-                      Download CV
-                    </a>
-                  } @else {
-                    <button type="button" class="btn btn--ghost" disabled title="CV link coming soon">
-                      Download CV
-                    </button>
-                  }
+                  <a class="btn btn--ghost" [href]="cvUrl" download="Abdelmoniem-Ibrahim-CV.pdf">
+                    Download CV
+                  </a>
                 </div>
 
-                <div class="folder__portrait">
-                  <app-image-placeholder label="Photo" aspect="4 / 5" />
+                <div class="folder__portrait" appReveal>
+                  <app-avatar-initials [label]="profile.name" />
                 </div>
               </div>
             </div>
@@ -54,18 +48,18 @@
               <div class="folder__tab">Featured project</div>
               <div class="folder__body">
                 <p class="folder__eyebrow">0{{ i }} / Featured</p>
-                <h2 class="folder__title">{{ slide.title }}</h2>
-                <p class="folder__value">{{ slide.desc }}</p>
+                <h2 class="folder__title">{{ slide.project.title }}</h2>
+                <p class="folder__value">{{ slide.project.desc }}</p>
                 <div class="folder__tags">
-                  @for (tag of slide.tags.slice(0, 4); track tag) {
+                  @for (tag of (slide.project.tags ?? []).slice(0, 4); track tag) {
                     <span class="badge badge--mono">{{ tag }}</span>
                   }
                 </div>
                 <div class="folder__actions">
-                  <a class="btn btn--primary" [routerLink]="['/projects', slide.slug]">Case study</a>
-                  <a class="btn btn--ghost" [href]="slide.link" target="_blank" rel="noopener noreferrer">
-                    Open live
+                  <a class="btn btn--primary" [routerLink]="['/projects', slide.project.slug]">
+                    Case study
                   </a>
+                  <app-project-actions [project]="slide.project" liveTone="ghost" />
                 </div>
               </div>
             </div>
@@ -124,20 +118,17 @@
 
     <div class="featured-grid">
       @for (project of featured; track project.slug; let i = $index) {
-        <a
-          class="featured-card"
-          [routerLink]="['/projects', project.slug]"
-          appTilt
-          appReveal
-          [appRevealDelay]="i * 80"
-        >
-          <app-image-placeholder [label]="project.title" aspect="16 / 10" />
-          <div class="featured-card__body">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.desc }}</p>
-            <span class="featured-card__cta">View case study →</span>
-          </div>
-        </a>
+        <article class="featured-card" appTilt appReveal [appRevealDelay]="i * 80">
+          <a class="featured-card__link" [routerLink]="['/projects', project.slug]">
+            <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+            <div class="featured-card__body">
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.desc }}</p>
+              <span class="featured-card__cta">View case study →</span>
+            </div>
+          </a>
+          <app-project-actions [project]="project" liveTone="ghost" />
+        </article>
       }
     </div>
 
@@ -145,10 +136,13 @@
       <h3 class="more-row__title">More projects</h3>
       <div class="more-row__list">
         @for (project of moreProjects; track project.slug) {
-          <a class="more-chip" [routerLink]="['/projects', project.slug]">
-            <span>{{ project.title }}</span>
-            <span class="more-chip__cat">{{ project.category }}</span>
-          </a>
+          <div class="more-chip">
+            <a class="more-chip__link" [routerLink]="['/projects', project.slug]">
+              <span>{{ project.title }}</span>
+              <span class="more-chip__cat">{{ project.category }}</span>
+            </a>
+            <app-project-actions [project]="project" liveTone="ghost" />
+          </div>
         }
       </div>
       <a routerLink="/projects" class="btn btn--soft">Browse all projects</a>

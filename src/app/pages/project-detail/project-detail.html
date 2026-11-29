@@ -10,14 +10,7 @@
         <h1 class="page-title">{{ project.title }}</h1>
         <p class="page-lead">{{ project.desc }}</p>
         <div class="header__actions">
-          <a class="btn btn--primary" [href]="project.link" target="_blank" rel="noopener noreferrer">
-            Live / store
-          </a>
-          @if (project.repo) {
-            <a class="btn btn--ghost" [href]="project.repo" target="_blank" rel="noopener noreferrer">
-              Repository
-            </a>
-          }
+          <app-project-actions [project]="project" />
           <a routerLink="/projects" class="btn btn--soft">All projects</a>
         </div>
       </header>
@@ -76,13 +69,16 @@
         </section>
       }
 
-      <section class="block" appReveal>
-        <h2>Screenshots</h2>
-        <div class="gallery">
-          <app-image-placeholder label="Screenshot 1" aspect="16 / 10" />
-          <app-image-placeholder label="Screenshot 2" aspect="16 / 10" />
-        </div>
-      </section>
+      @if (project.gallery?.length) {
+        <section class="block" appReveal>
+          <h2>Screenshots</h2>
+          <div class="gallery">
+            @for (src of project.gallery; track src) {
+              <img class="gallery__img" [src]="src" [alt]="project.title" loading="lazy" />
+            }
+          </div>
+        </section>
+      }
 
       <nav class="pager" aria-label="Project navigation" appReveal>
         @if (prev(); as prevProject) {

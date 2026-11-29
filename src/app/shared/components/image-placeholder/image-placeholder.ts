@@ -7,6 +7,6 @@ import { Component, input } from '@angular/core';
   styleUrl: './image-placeholder.scss',
 })
 export class ImagePlaceholder {
-  readonly label = input('Portrait');
+  readonly label = input('Image');
   readonly aspect = input('1 / 1');
 }

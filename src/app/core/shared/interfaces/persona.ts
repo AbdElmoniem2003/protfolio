@@ -43,6 +43,9 @@ export interface Profile {
   about: string[];
 }
 
+// TODO: place your real CV PDF at src/assets/cv.pdf (build copies it to /assets/cv.pdf).
+export const CV_URL = '/assets/cv.pdf';
+
 //   ###############################################################################
 
 export const PROFILE: Profile = {
@@ -55,7 +58,7 @@ export const PROFILE: Profile = {
   openToWork: true,
   email: 'elmoniemabd0@gmail.com',
   location: 'Mansoura, Egypt',
-  cvUrl: '', // paste CV URL later — Download button enables when set
+  cvUrl: CV_URL,
   about: [
     'I am a product-minded full-stack engineer who cares about the whole path from idea to release. At MDSoft I build e-commerce experiences with Angular, Ionic and Capacitor, and the NestJS/Express APIs that keep them reliable in production.',
     'What I care about most is secure, maintainable systems: clear modules, hardened endpoints, thoughtful auth, and UIs that stay fast for real users. I like owning problems end-to-end — architecture, implementation, and the last mile of polish.',

@@ -23,9 +23,12 @@
   --color-text-inverse: #0a0a0c;
 
   // --- Accent ---
-  --color-accent: #2dd4bf;
-  --color-accent-hover: #5eead4;
-  --color-accent-muted: rgba(45, 212, 191, 0.14);
+  --color-accent: rgb(8, 151, 153);
+  // --color-accent: #2dd4bf;
+  --color-accent-hover: rgba(45, 212, 191, 0.14);
+  // --color-accent-hover: #5eead4;
+  --color-accent-muted: rgba(8, 151, 153, 0.6);
+  // --color-accent-muted: rgba(45, 212, 191, 0.14);
   --color-accent-contrast: #042f2e;
 
   // --- Status ---

@@ -9,15 +9,9 @@
       }
 
       <div class="about__actions">
-        @if (profile.cvUrl) {
-          <a class="btn btn--primary" [href]="profile.cvUrl" target="_blank" rel="noopener noreferrer">
-            Download CV
-          </a>
-        } @else {
-          <button type="button" class="btn btn--primary" disabled title="CV link coming soon">
-            Download CV
-          </button>
-        }
+        <a class="btn btn--primary" [href]="cvUrl" download="Abdelmoniem-Ibrahim-CV.pdf">
+          Download CV
+        </a>
         <a routerLink="/contact" class="btn btn--ghost">Contact</a>
       </div>
 
@@ -29,7 +23,7 @@
     </div>
 
     <div class="about__visual" appReveal>
-      <app-image-placeholder label="Portrait" aspect="4 / 5" />
+      <app-avatar-initials [label]="profile.name" />
       @if (profile.openToWork) {
         <span class="badge badge--open about__badge">Open to work</span>
       }
