@@ -63,7 +63,7 @@ export const SKILLS: Skill[] = [
   { name: 'Express.js', category: 'backend', icon: 'devicon-express-original', abbr: 'EXP', status: 'proficient' },
   { name: 'RESTful APIs', category: 'backend', icon: 'devicon-swagger-plain colored', abbr: 'API', status: 'proficient' },
   { name: 'WebSockets / Socket.IO', category: 'backend', icon: 'devicon-socketio-original', abbr: 'WS', status: 'proficient' },
-  { name: 'JWT & Refresh Tokens', category: 'backend', icon: 'devicon-jwt-plain', abbr: 'JWT', status: 'proficient' },
+  { name: 'JWT & Refresh Tokens', category: 'backend', icon: '', abbr: 'JWT', status: 'proficient' },
   { name: 'BullMQ', category: 'backend', icon: '', abbr: 'BMQ', status: 'proficient' },
   { name: 'Zod Validation', category: 'backend', icon: '', abbr: 'ZOD', status: 'proficient' },
   { name: 'Stripe', category: 'backend', icon: '', abbr: 'STR', status: 'proficient' },

@@ -29,7 +29,7 @@ Living document. The **Settled** section is the spec: do not change those decisi
 - [x] **Replace visible placeholders**: "Photo" (hero), "Portrait" (About), "Screenshot 1" and "Screenshot 2" (case studies). Use the initials avatar (monogram "AI" in accent color) and hide the screenshot block when a project has no `gallery`
 - [x] **Fix repo vs live buttons**: backend projects must show "View repository" only. Remove "Open live" on ShopForge (Home) and the duplicate "Live / store" button on its case study. Rule: show "Open live" only if the project has a live URL, show "Repository" only if it has `repo`
 - [ ] **Add the missing E-Commerce REST API project** (NestJS, MongoDB, Redis, BullMQ, Socket.IO). Owner must first confirm which Bitbucket repo it is (`nest_project_01` is private) and make it public after checking history for secrets
-- [ ] **Contact form**: replace the `mailto:` fallback with the agreed Worker endpoint (`worker/`): server-side validation, Cloudflare Turnstile check, email via Resend, secrets as Cloudflare secrets. Include success and error states
+- [x] **Contact form**: replace the `mailto:` fallback with the agreed Worker endpoint (`worker/`): server-side validation, Cloudflare Turnstile check, email via Resend, secrets as Cloudflare secrets. Include success and error states
 - [ ] **Owner task: align the CV with the site.** The site says 4 apps live on Google Play; the CV says one. Update whichever is wrong
 ### P2: SEO and sharing
 - [x] Unique `meta description` per route (currently the same on every page)
@@ -49,7 +49,7 @@ Living document. The **Settled** section is the spec: do not change those decisi
 - [ ] Reduced-motion setting stops animations
 - [ ] Click every external link (Play Store apps, Speedo, Bitbucket repos) and confirm no 404s
 ### Phase 8: deployment automation
-- [ ] CI pipeline that builds, prerenders and deploys on every push (Cloudflare Workers Builds, GitHub Actions or Bitbucket Pipelines). Once working, update the Docker and CI/CD skills from `learning` to `proficient` and add a CV bullet
+- [x] CI pipeline that builds, prerenders and deploys on every push (Cloudflare Workers Builds, GitHub Actions or Bitbucket Pipelines). Once working, update the Docker and CI/CD skills from `learning` to `proficient` and add a CV bullet
 ## Settled
  
 ### Stack and hosting

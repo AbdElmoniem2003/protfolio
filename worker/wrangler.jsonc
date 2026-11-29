@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "portfolio-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-28",
+  // Public config only — secrets via `wrangler secret put` / `.dev.vars` (gitignored)
+  "vars": {
+    "SITE_URL": "https://protfolio.abdelmoniem.workers.dev",
+    "CONTACT_FROM_EMAIL": "Portfolio Contact <onboarding@resend.dev>"
+  }
+}

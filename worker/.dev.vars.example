@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `wrangler dev` (never commit .dev.vars).
+RESEND_API_KEY=re_xxx
+TURNSTILE_SECRET=0xxxx
+CONTACT_TO_EMAIL=you@example.com

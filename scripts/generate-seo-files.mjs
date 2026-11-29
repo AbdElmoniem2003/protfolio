@@ -63,4 +63,50 @@ Sitemap: ${siteUrl}/sitemap.xml
 writeFileSync(join(outDir, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(outDir, 'robots.txt'), robots, 'utf8');
 
-console.log(`Wrote sitemap.xml (${paths.length} URLs) and robots.txt → ${outDir}`);
+// Cloudflare `not_found_handling: "404-page"` serves this file with HTTP 404.
+const notFoundHtml = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page not found — Abdelmoniem Ibrahim</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0A0A0C" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        font-family: system-ui, sans-serif;
+        background: #0a0a0c;
+        color: #f4f4f5;
+        text-align: center;
+        padding: 2rem;
+      }
+      p { color: #a1a1aa; }
+      a {
+        color: rgb(8, 151, 153);
+        margin-inline: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>404</p>
+      <h1>Page not found</h1>
+      <p>That route does not exist. Head home or browse projects.</p>
+      <p>
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+      </p>
+    </main>
+  </body>
+</html>
+`;
+writeFileSync(join(outDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(
+  `Wrote sitemap.xml (${paths.length} URLs), robots.txt and 404.html → ${outDir}`,
+);

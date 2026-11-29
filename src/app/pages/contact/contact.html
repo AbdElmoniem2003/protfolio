@@ -3,7 +3,7 @@
     <div appReveal>
       <h1 class="page-title">Contact</h1>
       <p class="page-lead">
-        Prefer email or LinkedIn. The form opens your mail client for now — a Worker endpoint can replace it later.
+        Send a short message about Angular, Ionic or NestJS roles — I read every note.
       </p>
 
       <div class="contact__channels">
@@ -20,29 +20,97 @@
       </div>
     </div>
 
-    <form class="form" appReveal (submit)="submit($event)">
-      <label>
-        <span>Name</span>
-        <input type="text" name="name" [ngModel]="name()" (ngModelChange)="name.set($event)" required />
-      </label>
-      <label>
-        <span>Email</span>
-        <input type="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" required />
-      </label>
-      <label>
-        <span>Message</span>
-        <textarea
-          name="message"
-          rows="5"
-          [ngModel]="message()"
-          (ngModelChange)="message.set($event)"
-          required
-        ></textarea>
-      </label>
-      <button type="submit" class="btn btn--primary">Send message</button>
-      @if (submitted()) {
-        <p class="form__note">Opening your email client…</p>
+    <div class="form-panel" appReveal>
+      @if (status() === 'success') {
+        <div class="form-success" role="status">
+          <h2 class="form-success__title">Thank you</h2>
+          <p class="form-success__text">
+            Your message is on its way. I will get back to you as soon as I can.
+          </p>
+          <button type="button" class="btn btn--ghost" (click)="status.set('idle')">
+            Send another message
+          </button>
+        </div>
+      } @else {
+        <form class="form" (submit)="submit($event)" novalidate>
+          <label>
+            <span>Name</span>
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              [value]="name()"
+              (input)="onNameInput($event)"
+              [attr.aria-invalid]="nameError() ? true : null"
+              [attr.aria-describedby]="nameError() ? 'name-error' : null"
+            />
+            @if (nameError()) {
+              <span id="name-error" class="field-error">{{ nameError() }}</span>
+            }
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              [value]="email()"
+              (input)="onEmailInput($event)"
+              [attr.aria-invalid]="emailError() ? true : null"
+              [attr.aria-describedby]="emailError() ? 'email-error' : null"
+            />
+            @if (emailError()) {
+              <span id="email-error" class="field-error">{{ emailError() }}</span>
+            }
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea
+              name="message"
+              rows="5"
+              [value]="message()"
+              (input)="onMessageInput($event)"
+              [attr.aria-invalid]="messageError() ? true : null"
+              [attr.aria-describedby]="messageError() ? 'message-error' : null"
+            ></textarea>
+            @if (messageError()) {
+              <span id="message-error" class="field-error">{{ messageError() }}</span>
+            }
+          </label>
+
+          <div class="turnstile">
+            <div #turnstileHost class="turnstile__host" aria-live="polite"></div>
+            @if (turnstileError()) {
+              <span class="field-error">{{ turnstileError() }}</span>
+            }
+          </div>
+
+          @if (status() === 'error' && serverError()) {
+            <p class="form-error" role="alert">{{ serverError() }}</p>
+          }
+
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="status() === 'sending'"
+            [attr.aria-busy]="status() === 'sending'"
+          >
+            @if (status() === 'sending') {
+              <span class="btn-spinner" aria-hidden="true"></span>
+              Sending…
+            } @else {
+              Send message
+            }
+          </button>
+        </form>
       }
-    </form>
+
+      <p class="form-fallback">
+        Prefer email?
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </p>
+    </div>
   </div>
 </section>
