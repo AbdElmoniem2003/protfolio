@@ -85,7 +85,7 @@
         <section class="block" appReveal>
           <h2>Screenshots</h2>
           <div class="gallery">
-            @for (src of project.gallery; track project.slug + ':' + src) {
+            @for (src of project.gallery; track src) {
               <app-image-placeholder
                 [label]="project.title"
                 [image]="src"
