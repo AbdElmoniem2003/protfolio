@@ -9,6 +9,7 @@ import {
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
@@ -64,6 +65,16 @@ export class ImagePlaceholder {
   });
 
   constructor() {
+    // Close lightbox when the bound image changes (project pager reuse).
+    // Do not track `open` — otherwise opening the dialog would immediately close it.
+    effect(() => {
+      this.src();
+      this.label();
+      untracked(() => {
+        if (this.open()) this.open.set(false);
+      });
+    });
+
     // Escape transformed ancestors (e.g. appTilt) by portaling the dialog to <body>.
     afterRenderEffect(() => {
       if (!this.isBrowser || !this.open()) return;

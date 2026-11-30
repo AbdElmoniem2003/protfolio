@@ -17,11 +17,13 @@
 
       @if (project.image) {
         <div class="intro" appReveal>
-          <app-image-placeholder
-            [label]="project.title"
-            [image]="project.image"
-            fit="contain"
-          />
+          @for (_ of [project.slug]; track _) {
+            <app-image-placeholder
+              [label]="project.title"
+              [image]="project.image"
+              fit="contain"
+            />
+          }
         </div>
       }
 
@@ -83,7 +85,7 @@
         <section class="block" appReveal>
           <h2>Screenshots</h2>
           <div class="gallery">
-            @for (src of project.gallery; track src) {
+            @for (src of project.gallery; track project.slug + ':' + src) {
               <app-image-placeholder
                 [label]="project.title"
                 [image]="src"
