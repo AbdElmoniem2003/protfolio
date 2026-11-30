@@ -22,7 +22,7 @@ export interface Project {
 
 /**
  * Features shared by the e-commerce apps built at MDSoft
- * (Speedo, Miswaky, Rayan Sweets, Abood Shopping, Blossom Store).
+ * (Speedo, Miswake, Rayan Sweets, Abood Shopping, Blossom Store).
  * Each project adds its own items on top of these.
  */
 const STORE_APP_FEATURES: string[] = [
@@ -55,16 +55,16 @@ const STORE_APP_STACK: string[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Miswaky',
-    slug: 'miswaky',
+    title: 'Miswake',
+    slug: 'miswake',
     link: 'https://play.google.com/store/apps/details?id=iraqsoft.miswakegomla.app',
     desc: 'A wholesale e-commerce mobile app live on Google Play. Retailers browse by category and brand, build a cart, track order statuses, and get push notifications, all in a fast Ionic interface with cached images.',
-    image: '',
+    image: 'assets/images/projects/miswake/intro.png',
     featured: true,
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'Angular', 'E-commerce', 'Play Store'],
     overview:
-      'Miswaky is a wholesale shopping app published on Google Play. It gives retailers a fast way to browse a large catalogue by category and brand, manage a cart, place orders, and follow their order statuses. It is built with Angular, Ionic and Capacitor, with native features such as push notifications and image caching.',
+      'Miswake is a wholesale shopping app published on Google Play. It gives retailers a fast way to browse a large catalogue by category and brand, manage a cart, place orders, and follow their order statuses. It is built with Angular, Ionic and Capacitor, with native features such as push notifications and image caching.',
     role: 'Built the Angular and Ionic client at MDSoft: catalogue and filtering, cart and wish list, order flows, API integration, native plugin work, and the Play Store release build.',
     features: [
       ...STORE_APP_FEATURES,
@@ -77,14 +77,19 @@ export const PROJECTS: Project[] = [
       'Reusable, feature-based architecture shared with the sibling store apps',
     ],
     stack: [...STORE_APP_STACK, 'Capacitor FileSystem'],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/miswake/1.png',
+      'assets/images/projects/miswake/2.png',
+      'assets/images/projects/miswake/3.png',
+      'assets/images/projects/miswake/4.png',
+    ],
   },
   {
     title: 'Speedo',
     slug: 'speedo',
     link: 'https://speedo.abdelmoniem.workers.dev/',
     desc: 'A full e-commerce app with category and brand filtering, a favorites list, branches, and order statuses. It also exists as a mobile app, and this live website version runs on Cloudflare Workers.',
-    image: '',
+    image: 'assets/images/projects/speedo/intro.png',
     featured: true,
     category: 'web',
     tags: ['Angular', 'Ionic', 'Capacitor', 'E-commerce', 'Cloudflare Workers'],
@@ -98,7 +103,12 @@ export const PROJECTS: Project[] = [
       'Local cart state and image caching keep the interface fast',
     ],
     stack: [...STORE_APP_STACK, 'Cloudflare Workers'],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/speedo/1.png',
+      'assets/images/projects/speedo/2.png',
+      'assets/images/projects/speedo/3.png',
+      'assets/images/projects/speedo/4.png',
+    ],
   },
   {
     title: 'ShopForge',
@@ -148,7 +158,7 @@ export const PROJECTS: Project[] = [
     slug: 'rayan-sweets',
     link: 'https://play.google.com/store/apps/details?id=com.mdsoft.riansweets',
     desc: 'A sweets-shop e-commerce app on Google Play. Customers browse categories and brands, save favorites, order from their nearest branch, and follow order statuses, all in a clean mobile interface.',
-    image: '',
+    image: 'assets/images/projects/rayan-sweets/intro.png',
     featured: false,
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'E-commerce', 'Play Store'],
@@ -161,14 +171,19 @@ export const PROJECTS: Project[] = [
       'Built on the same reusable architecture as the other MDSoft store apps',
     ],
     stack: [...STORE_APP_STACK],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/rayan-sweets/1.png',
+      'assets/images/projects/rayan-sweets/2.png',
+      'assets/images/projects/rayan-sweets/3.png',
+      'assets/images/projects/rayan-sweets/4.png',
+    ],
   },
   {
     title: 'Abood Shopping (عبود شوبنك)',
     slug: 'abood-shopping',
     link: 'https://play.google.com/store/apps/details?id=com.mdsoft.aboodshoppingapp',
     desc: 'A complete shopping app on Google Play, from browsing categories and brands to checkout. It includes a favorites list, branches, order statuses and push notifications.',
-    image: '',
+    image: 'assets/images/projects/abood-shopping/intro.png',
     featured: false,
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'E-commerce', 'Play Store'],
@@ -181,14 +196,19 @@ export const PROJECTS: Project[] = [
       'Consistent UX patterns reused across the MDSoft store apps',
     ],
     stack: [...STORE_APP_STACK],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/abood-shopping/1.png',
+      'assets/images/projects/abood-shopping/2.png',
+      'assets/images/projects/abood-shopping/3.png',
+      'assets/images/projects/abood-shopping/4.png',
+    ],
   },
   {
     title: 'Blossom Store',
     slug: 'blossom-store',
     link: 'https://play.google.com/store/apps/details?id=com.iraqsoft.blossom',
     desc: 'A polished e-commerce app on Google Play with category and brand filtering, a favorites list, store branches, and a smooth path from cart to order, with order statuses to follow along.',
-    image: '',
+    image: 'assets/images/projects/blossom-store/intro.png',
     featured: false,
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'E-commerce', 'Play Store'],
@@ -201,13 +221,18 @@ export const PROJECTS: Project[] = [
       'Built alongside the sibling apps on a shared, reusable architecture',
     ],
     stack: [...STORE_APP_STACK],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/blossom-store/1.png',
+      'assets/images/projects/blossom-store/2.png',
+      'assets/images/projects/blossom-store/3.png',
+      'assets/images/projects/blossom-store/4.png',
+    ],
   },
   {
     title: 'Tasky',
     slug: 'tasky',
     desc: 'A mobile task manager with local reminders, phone-number validation by country code, QR scanning, sharing, PDF export, and Bluetooth thermal printing. A web version is planned.',
-    image: '',
+    image: 'assets/images/projects/tasky/intro.png',
     featured: false,
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'Productivity', 'Notifications', 'Bluetooth'],
@@ -244,7 +269,14 @@ export const PROJECTS: Project[] = [
       'Cordova Bluetooth Serial',
       'SCSS',
     ],
-    gallery: [],
+    gallery: [
+      'assets/images/projects/tasky/1.png',
+      'assets/images/projects/tasky/2.png',
+      'assets/images/projects/tasky/3.png',
+      'assets/images/projects/tasky/4.png',
+      'assets/images/projects/tasky/5.png',
+      'assets/images/projects/tasky/6.png',
+    ],
   },
   // E-Commerce REST API: keep commented until the repo is confirmed and public.
   // {

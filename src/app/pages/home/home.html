@@ -46,20 +46,31 @@
           } @else {
             <div class="folder folder--project" appTilt>
               <div class="folder__tab">Featured project</div>
-              <div class="folder__body">
-                <p class="folder__eyebrow">0{{ i }} / Featured</p>
-                <h2 class="folder__title">{{ slide.project.title }}</h2>
-                <p class="folder__value">{{ slide.project.desc }}</p>
-                <div class="folder__tags">
-                  @for (tag of (slide.project.tags ?? []).slice(0, 4); track tag) {
-                    <span class="badge badge--mono">{{ tag }}</span>
-                  }
+              <div class="folder__body folder__body--project">
+                <div class="folder__copy">
+                  <p class="folder__eyebrow">0{{ i }} / Featured</p>
+                  <h2 class="folder__title">{{ slide.project.title }}</h2>
+                  <p class="folder__value">{{ slide.project.desc }}</p>
+                  <div class="folder__tags">
+                    @for (tag of (slide.project.tags ?? []).slice(0, 4); track tag) {
+                      <span class="badge badge--mono">{{ tag }}</span>
+                    }
+                  </div>
+                  <div class="folder__actions">
+                    <a class="btn btn--primary" [routerLink]="['/projects', slide.project.slug]">
+                      Case study
+                    </a>
+                    <app-project-actions [project]="slide.project" liveTone="ghost" />
+                  </div>
                 </div>
-                <div class="folder__actions">
-                  <a class="btn btn--primary" [routerLink]="['/projects', slide.project.slug]">
-                    Case study
-                  </a>
-                  <app-project-actions [project]="slide.project" liveTone="ghost" />
+                <div class="folder__intro">
+                  <app-image-placeholder
+                    [label]="slide.project.title"
+                    [image]="slide.project.image"
+                    aspect="16 / 10"
+                    fit="contain"
+                    [lightbox]="false"
+                  />
                 </div>
               </div>
             </div>
@@ -120,7 +131,12 @@
       @for (project of featured; track project.slug; let i = $index) {
         <article class="featured-card" appTilt appReveal [appRevealDelay]="i * 80">
           <a class="featured-card__link" [routerLink]="['/projects', project.slug]">
-            <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+            <app-image-placeholder
+              [label]="project.title"
+              [image]="project.image"
+              aspect="16 / 10"
+              [lightbox]="false"
+            />
             <div class="featured-card__body">
               <h3>{{ project.title }}</h3>
               <p>{{ project.desc }}</p>

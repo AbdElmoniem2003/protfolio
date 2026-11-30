@@ -24,7 +24,12 @@
       @for (project of filtered(); track project.slug; let i = $index) {
         <article class="card" appTilt appReveal [appRevealDelay]="i * 50">
           <a class="card__link" [routerLink]="['/projects', project.slug]">
-            <app-image-placeholder [label]="project.title" aspect="16 / 10" />
+            <app-image-placeholder
+              [label]="project.title"
+              [image]="project.image"
+              aspect="16 / 10"
+              [lightbox]="false"
+            />
             <div class="card__body">
               <div class="card__meta">
                 <span class="badge badge--mono">{{ project.category }}</span>

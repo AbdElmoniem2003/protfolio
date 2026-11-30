@@ -3,12 +3,21 @@
 
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
   display: grid;
   align-items: center;
-  overflow: hidden;
+  justify-items: center;
+  overflow-x: clip;
+  overflow-y: hidden;
   @include grid-bg;
-  padding-block: var(--space-10) var(--space-12);
+  padding-block: var(--space-8) var(--space-10);
+  padding-inline: var(--section-pad-x);
+
+  @media (max-width: 720px) {
+    min-height: unset;
+    overflow-y: visible;
+    padding-block: var(--space-6) var(--space-8);
+  }
 }
 
 .hero__grid {
@@ -21,12 +30,12 @@
 
 .hero__glow {
   position: absolute;
-  width: 28rem;
-  height: 28rem;
+  width: min(28rem, 80vw);
+  height: min(28rem, 80vw);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(45, 212, 191, 0.12), transparent 65%);
-  inset-inline: 50%;
-  top: 20%;
+  left: 50%;
+  top: 18%;
   translate: -50% 0;
   filter: blur(10px);
   pointer-events: none;
@@ -36,13 +45,15 @@
 }
 
 .hero__stage {
-  @include container(58rem);
   position: relative;
   z-index: 1;
+  width: min(100%, 58rem);
+  margin-inline: auto;
 }
 
 .hero__track {
   display: flex;
+  width: 100%;
   transition: transform var(--duration-slow) var(--ease-out);
 
   @media (prefers-reduced-motion: reduce) {
@@ -52,11 +63,14 @@
 
 .hero__slide {
   flex: 0 0 100%;
-  padding-inline: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .folder {
   @include glass;
+  width: 100%;
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
@@ -76,9 +90,35 @@
 
 .folder__body {
   position: relative;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
   display: grid;
   gap: var(--space-4);
+}
+
+.folder__body--project {
+  gap: var(--space-5);
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+}
+
+.folder__copy {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.folder__intro {
+  min-width: 0;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    order: -1;
+    max-width: 18rem;
+    margin-inline: auto;
+  }
 }
 
 .folder__top {
@@ -102,17 +142,19 @@
 }
 
 .folder__title {
-  font-size: var(--text-hero);
+  font-size: clamp(2rem, 7vw, var(--text-hero));
   max-width: 12ch;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
 }
 
 .folder--project .folder__title {
   max-width: 16ch;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(1.75rem, 5vw, 3rem);
 }
 
 .folder__role {
-  font-size: var(--text-xl);
+  font-size: clamp(1rem, 2.5vw, var(--text-xl));
   color: var(--color-text-muted);
   min-height: 1.5em;
 }
@@ -138,14 +180,25 @@
 .folder__value {
   max-width: 36rem;
   color: var(--color-text-muted);
-  font-size: var(--text-lg);
+  font-size: clamp(0.95rem, 2.2vw, var(--text-lg));
 }
 
 .folder__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-2);
+
+  @media (max-width: 520px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    > .btn,
+    > app-project-actions {
+      width: 100%;
+    }
+  }
 }
 
 .folder__tags {
@@ -155,7 +208,7 @@
 }
 
 .folder__portrait {
-  width: min(100%, 11rem);
+  width: min(100%, 9.5rem);
   margin-top: var(--space-2);
 
   @media (min-width: 800px) {
@@ -164,14 +217,23 @@
     inset-block-end: clamp(1.5rem, 4vw, 2.75rem);
     width: 10.5rem;
   }
+
+  @media (max-width: 520px) {
+    width: 7.5rem;
+  }
 }
 
 .hero__controls {
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
+  width: 100%;
+
+  @media (min-width: 721px) {
+    margin-top: var(--space-8);
+  }
 }
 
 .hero__arrow {

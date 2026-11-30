@@ -1,11 +1,81 @@
-<div class="ph" [style.aspect-ratio]="aspect()" role="img" [attr.aria-label]="label() + ' placeholder'">
-  <div class="ph__grid" aria-hidden="true"></div>
-  <div class="ph__mark" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <circle cx="9" cy="11" r="2" />
-      <path d="M3 16l4.5-3.5L12 15l3-2.5L21 16" />
-    </svg>
-    <span>{{ label() }}</span>
-  </div>
+<div
+  class="ph"
+  [class.ph--has-image]="hasImage()"
+  [class.ph--contain]="fit() === 'contain'"
+  [class.ph--clickable]="hasImage() && lightbox()"
+  [style.aspect-ratio]="aspectRatio()"
+  role="img"
+  [attr.aria-label]="hasImage() ? label() : label() + ' placeholder'"
+  (click)="openLightbox($event)"
+  (keydown.enter)="openLightbox($event)"
+  (keydown.space)="openLightbox($event)"
+  [attr.tabindex]="hasImage() && lightbox() ? 0 : null"
+>
+  @if (hasImage()) {
+    <img
+      class="ph__img"
+      [class.ph__img--contain]="fit() === 'contain'"
+      [appLazyImage]="src()"
+      [alt]="label()"
+    />
+  } @else {
+    <div class="ph__grid" aria-hidden="true"></div>
+    <div class="ph__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <circle cx="9" cy="11" r="2" />
+        <path d="M3 16l4.5-3.5L12 15l3-2.5L21 16" />
+      </svg>
+      <span>{{ label() }}</span>
+    </div>
+  }
 </div>
+
+@if (open() && hasImage()) {
+  <div
+    #lightbox
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="label()"
+    (click)="onBackdrop($event)"
+  >
+    <div class="lightbox__toolbar" (click)="$event.stopPropagation()">
+      <span class="lightbox__title">{{ label() }}</span>
+      <div class="lightbox__actions">
+        <button type="button" class="lightbox__btn" (click)="zoomOut()" aria-label="Zoom out">
+          −
+        </button>
+        <button type="button" class="lightbox__btn" (click)="resetZoom()" aria-label="Reset zoom">
+          1×
+        </button>
+        <button type="button" class="lightbox__btn" (click)="zoomIn()" aria-label="Zoom in">
+          +
+        </button>
+        <button
+          type="button"
+          class="lightbox__btn"
+          (click)="download($event)"
+          [disabled]="downloading()"
+          [attr.aria-label]="downloading() ? 'Downloading' : 'Download image'"
+        >
+          {{ downloading() ? '…' : '↓' }}
+        </button>
+        <button type="button" class="lightbox__btn lightbox__btn--close" (click)="close()" aria-label="Close">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox__stage" (click)="onBackdrop($event)">
+      <img
+        class="lightbox__img"
+        appImageZoom
+        [src]="src()"
+        [alt]="label()"
+        draggable="false"
+        (click)="$event.stopPropagation()"
+      />
+    </div>
+  </div>
+}

@@ -7,11 +7,12 @@ import { SITE_NAME } from '../../core/config/site';
 import { SeoService } from '../../core/services/seo.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 import { ProjectActions } from '../../shared/components/project-actions/project-actions';
+import { ImagePlaceholder } from '../../shared/components/image-placeholder/image-placeholder';
 
 @Component({
   selector: 'app-project-detail-page',
   standalone: true,
-  imports: [RouterLink, RevealDirective, ProjectActions],
+  imports: [RouterLink, RevealDirective, ProjectActions, ImagePlaceholder],
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })
