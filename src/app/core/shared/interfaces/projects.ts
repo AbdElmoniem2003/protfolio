@@ -231,6 +231,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Tasky',
     slug: 'tasky',
+    link:"https://tasky-9pqaz0tvu-gp-2c77.vercel.app/",
     desc: 'A mobile task manager with local reminders, phone-number validation by country code, QR scanning, sharing, PDF export, and Bluetooth thermal printing. A web version is planned.',
     image: 'assets/images/projects/tasky/intro.png',
     featured: false,
