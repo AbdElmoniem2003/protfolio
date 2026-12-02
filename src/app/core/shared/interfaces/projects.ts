@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Speedo',
     slug: 'speedo',
-    link: 'https://speedo.abdelmoniem.workers.dev/',
+    link: 'https://abdelmoniem-speedo.vercel.app',
     desc: 'A full e-commerce app with category and brand filtering, a favorites list, branches, and order statuses. It also exists as a mobile app, and this live website version runs on Cloudflare Workers.',
     image: 'assets/images/projects/speedo/intro.png',
     featured: true,
