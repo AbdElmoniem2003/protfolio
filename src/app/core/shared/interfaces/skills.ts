@@ -40,15 +40,15 @@ export const SKILL_CATEGORY_LABELS: Record<SkillCategory, string> = {
 
 /*
  * Icon notes (checked against the devicons/devicon repository):
- * - Classes WITHOUT "colored" take the surrounding text color, so they stay visible in
- *   both dark and light themes (used for brands whose own color is black, white or very dark).
+ * - Prefer ".colored" so Devicon brand hues show (global dark-theme fix for near-black logos
+ *   lives in styles/_base.scss).
  * - Angular uses "devicon-angular-*" (the current logo). "devicon-angularjs-*" is the old AngularJS logo.
  * - No Devicon icon exists for: Prettier, Stripe, Zod, BullMQ, Cloudinary, State Management,
  *   API Security, CI/CD and the general concepts, so those use the `abbr` fallback.
  */
 export const SKILLS: Skill[] = [
   // Front-end
-  { name: 'Angular', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'NG', status: 'proficient',
+  { name: 'Angular', category: 'frontend', icon: 'devicon-angular-plain colored angular-brand', abbr: 'NG', status: 'proficient',
     desc: 'TypeScript framework for building structured single-page applications.',
     useCase: 'Main framework for building web apps, from dashboards to storefronts.',
     projects: ['miswake', 'speedo', 'rayan-sweets', 'abood-shopping', 'blossom-store', 'tasky'] },
@@ -80,21 +80,21 @@ export const SKILLS: Skill[] = [
     desc: 'Library for reactive programming with observables.',
     useCase: 'Handling HTTP calls, search inputs and real-time streams in Angular.',
     projects: ['miswake', 'speedo', 'rayan-sweets', 'abood-shopping', 'blossom-store', 'tasky'] },
-  { name: 'Angular Signals', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'SIG', status: 'proficient',
+  { name: 'Angular Signals', category: 'frontend', icon: 'devicon-angular-plain colored angular-minor', abbr: 'SIG', status: 'proficient',
     desc: 'Angular reactive primitive for fine-grained state and change detection.',
     useCase: 'Local and shared component state without extra libraries.',
     projects: ['miswake', 'speedo', 'rayan-sweets', 'abood-shopping', 'blossom-store'] },
   { name: 'State Management', category: 'frontend', icon: '', abbr: 'SM', status: 'proficient',
     desc: 'Patterns for keeping app data predictable and shared across components.',
     useCase: 'Structuring shared state with services and Signals.' },
-  { name: 'Reactive Forms', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'RF', status: 'proficient',
+  { name: 'Reactive Forms', category: 'frontend', icon: 'devicon-angular-plain colored angular-minor', abbr: 'RF', status: 'proficient',
     desc: 'Angular model-driven approach to building and validating forms.',
     useCase: 'Complex forms with custom validators and dynamic fields.',
     projects: ['miswake', 'speedo', 'rayan-sweets', 'abood-shopping', 'blossom-store'] },
-  { name: 'Signal Forms', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'SF', status: 'proficient',
+  { name: 'Signal Forms', category: 'frontend', icon: 'devicon-angular-plain colored angular-minor', abbr: 'SF', status: 'proficient',
     desc: 'Newer Angular forms API built on top of Signals.',
     useCase: 'Signal-based form state and validation in newer Angular code.' },
-  { name: 'HTTP Interceptors', category: 'frontend', icon: 'devicon-angular-plain', abbr: 'INT', status: 'proficient',
+  { name: 'HTTP Interceptors', category: 'frontend', icon: 'devicon-angular-plain colored angular-minor', abbr: 'INT', status: 'proficient',
     desc: 'Angular hooks that sit between the app and every HTTP request.',
     useCase: 'Attaching auth tokens, refreshing them and handling errors in one place.',
     projects: ['miswake', 'speedo', 'rayan-sweets', 'abood-shopping', 'blossom-store', 'tasky'] },
@@ -122,7 +122,7 @@ export const SKILLS: Skill[] = [
     desc: 'Opinionated Node.js framework with modules, DI and decorators.',
     useCase: 'Building structured, scalable REST APIs.',
     projects: ['recall-ai'] },
-  { name: 'Express.js', category: 'backend', icon: 'devicon-express-original', abbr: 'EXP', status: 'proficient',
+  { name: 'Express.js', category: 'backend', icon: 'devicon-express-original colored', abbr: 'EXP', status: 'proficient',
     desc: 'Minimal and flexible web framework for Node.js.',
     useCase: 'Lightweight APIs and middleware-based services.',
     projects: ['shopforge'] },
@@ -130,7 +130,7 @@ export const SKILLS: Skill[] = [
     desc: 'Resource-based HTTP API design with standard methods and status codes.',
     useCase: 'Designing and documenting the APIs that web and mobile clients consume.',
     projects: ['miswake', 'speedo', 'shopforge', 'rayan-sweets', 'abood-shopping', 'blossom-store', 'recall-ai'] },
-  { name: 'WebSockets / Socket.IO', category: 'backend', icon: 'devicon-socketio-original', abbr: 'WS', status: 'proficient',
+  { name: 'WebSockets / Socket.IO', category: 'backend', icon: 'devicon-socketio-original colored', abbr: 'WS', status: 'proficient',
     desc: 'Persistent two-way connection between client and server.',
     useCase: 'Real-time features such as live updates and notifications.' },
   { name: 'JWT & Refresh Tokens', category: 'backend', icon: '', abbr: 'JWT', status: 'proficient',
@@ -165,7 +165,7 @@ export const SKILLS: Skill[] = [
     desc: 'Document-oriented NoSQL database.',
     useCase: 'Primary data store with flexible schemas and aggregation pipelines.',
     projects: ['shopforge', 'recall-ai'] },
-  { name: 'Mongoose', category: 'database', icon: 'devicon-mongoose-original', abbr: 'MGS', status: 'proficient',
+  { name: 'Mongoose', category: 'database', icon: 'devicon-mongoose-original colored', abbr: 'MGS', status: 'proficient',
     desc: 'Object modelling library for MongoDB in Node.js.',
     useCase: 'Schemas, validation and queries on top of MongoDB.',
     projects: ['shopforge'] },
@@ -192,7 +192,7 @@ export const SKILLS: Skill[] = [
   { name: 'Git', category: 'tools', icon: 'devicon-git-plain colored', abbr: 'GIT', status: 'proficient',
     desc: 'Distributed version control system.',
     useCase: 'Branching, merging and tracking every change in a codebase.' },
-  { name: 'GitHub', category: 'tools', icon: 'devicon-github-original', abbr: 'GH', status: 'proficient',
+  { name: 'GitHub', category: 'tools', icon: 'devicon-github-original colored', abbr: 'GH', status: 'proficient',
     desc: 'Git hosting with pull requests and automation.',
     useCase: 'Hosting code, reviews and GitHub Actions pipelines.' },
   { name: 'Bitbucket', category: 'tools', icon: 'devicon-bitbucket-original colored', abbr: 'BB', status: 'proficient',

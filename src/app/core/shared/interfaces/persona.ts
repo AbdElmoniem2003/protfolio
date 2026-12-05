@@ -103,17 +103,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'LinkedIn',
     url: 'https://linkedin.com/in/abdelmoniem03',
-    icon: 'devicon-linkedin-plain',
+    icon: 'devicon-linkedin-plain colored',
   },
   {
     label: 'GitHub',
+    // Near-black brand mark; lightened under [data-theme='dark'] in _base.scss
     url: 'https://github.com/AbdElmoniem2003',
-    icon: 'devicon-github-original',
+    icon: 'devicon-github-original colored',
   },
   {
     label: 'Bitbucket',
     url: 'https://bitbucket.org/tasks2003',
-    icon: 'devicon-bitbucket-original',
+    icon: 'devicon-bitbucket-original colored',
   },
   {
     label: 'Email',

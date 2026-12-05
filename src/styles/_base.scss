@@ -183,3 +183,38 @@ ol {
   font-size: var(--text-lg);
   margin-bottom: var(--space-10);
 }
+
+// =============================================================================
+// Devicon brand colors — project-wide
+// Prefer `.colored` on icons. Near-black brand glyphs are lightened in dark theme
+// so they stay visible on navy/teal surfaces.
+// =============================================================================
+i[class*='devicon-']:not(.colored) {
+  color: var(--color-text);
+}
+
+// Devicon ships angular-plain.colored as #fff — force real brand red on majors.
+i.devicon-angular-plain.colored.angular-brand {
+  color: #dd0031;
+}
+
+// Secondary Angular skills stay white (readable on dark; muted on light).
+i.devicon-angular-plain.colored.angular-minor {
+  color: #ffffff;
+}
+
+[data-theme='light'] {
+  i.devicon-angular-plain.colored.angular-minor {
+    color: color-mix(in srgb, var(--palette-ink) 45%, #ffffff);
+  }
+}
+
+[data-theme='dark'] {
+  i.devicon-github-original.colored,
+  i.devicon-github-plain.colored,
+  i.devicon-express-original.colored,
+  i.devicon-socketio-original.colored,
+  i.devicon-socketio-plain.colored {
+    color: #e6edf3;
+  }
+}

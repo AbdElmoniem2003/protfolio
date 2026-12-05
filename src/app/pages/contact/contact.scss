@@ -24,14 +24,19 @@
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   text-decoration: none;
+  color: var(--color-text);
 
   i {
     font-size: 1.35rem;
+    flex-shrink: 0;
   }
 
   &:hover {
     border-color: var(--color-accent);
-    color: var(--color-accent);
+
+    > span:not(.channel__mail) {
+      color: var(--color-accent);
+    }
   }
 }
 
@@ -41,8 +46,8 @@
   width: 1.35rem;
   height: 1.35rem;
   border-radius: 50%;
-  background: var(--color-accent-muted);
-  color: var(--color-accent);
+  background: color-mix(in srgb, #ea4335 18%, transparent);
+  color: #ea4335;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
