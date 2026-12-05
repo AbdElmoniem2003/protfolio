@@ -1,41 +1,53 @@
 // =============================================================================
-// Design tokens — role-based names (purpose, not appearance)
-// Dark (Neutral Charcoal) on :root; light overrides under [data-theme="light"]
+// Design tokens — Blue/Teal 60 / 30 / 10
+// Brand palette (locked):
+//   60%  #CFEAE0  → page background, hero, whitespace
+//   30%  #5B91A3  → nav, project cards, secondary sections
+//   10%  #2F4A63  → CTAs, links, icons, hover structure
+//   Ink  #131B2B  → headings + body (max contrast on light)
+// Light is the primary brand expression on :root / [data-theme="light"]
+// Dark is the same-hue companion under [data-theme="dark"]
 // =============================================================================
 
-:root {
-  // --- Surfaces ---
-  --color-bg: #0a0a0c;
-  --color-bg-elevated: #141417;
-  --color-bg-muted: #1a1a1f;
-  --color-surface: rgba(20, 20, 23, 0.72);
-  --color-surface-strong: rgba(26, 26, 31, 0.88);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
-  --color-grid: rgba(255, 255, 255, 0.04);
-  --color-glass: rgba(255, 255, 255, 0.03);
+:root,
+[data-theme='light'] {
+  // --- Brand raw stops (use these when planning section roles) ---
+  --palette-60: #cfeae0;
+  --palette-30: #5b91a3;
+  --palette-10: #2f4a63;
+  --palette-ink: #131b2b;
+
+  // --- Surfaces (60% dominant) ---
+  --color-bg: var(--palette-60);
+  --color-bg-elevated: color-mix(in srgb, #ffffff 55%, var(--palette-60));
+  --color-bg-muted: color-mix(in srgb, var(--palette-30) 18%, var(--palette-60));
+  --color-surface: color-mix(in srgb, #ffffff 42%, var(--palette-60) 58%);
+  --color-surface-strong: color-mix(in srgb, #ffffff 28%, var(--palette-60));
+  --color-surface-brand: var(--palette-30);
+  --color-border: color-mix(in srgb, var(--palette-10) 16%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--palette-10) 28%, transparent);
+  --color-grid: color-mix(in srgb, var(--palette-10) 08%, transparent);
+  --color-glass: color-mix(in srgb, #ffffff 35%, transparent);
   --glass-blur: 10px;
 
-  // --- Text ---
-  --color-text: #f4f4f5;
-  --color-text-muted: #a1a1aa;
-  --color-text-subtle: #71717a;
-  --color-text-inverse: #0a0a0c;
+  // --- Text (ink on light) ---
+  --color-text: var(--palette-ink);
+  --color-text-muted: color-mix(in srgb, var(--palette-ink) 72%, var(--palette-30));
+  --color-text-subtle: color-mix(in srgb, var(--palette-ink) 55%, var(--palette-30));
+  --color-text-inverse: var(--palette-60);
 
-  // --- Accent ---
-  --color-accent: rgb(8, 151, 153);
-  // --color-accent: #2dd4bf;
-  --color-accent-hover: rgba(45, 212, 191, 0.14);
-  // --color-accent-hover: #5eead4;
-  --color-accent-muted: rgba(8, 151, 153, 0.6);
-  // --color-accent-muted: rgba(45, 212, 191, 0.14);
-  --color-accent-contrast: #042f2e;
+  // --- Accent (10% — CTAs / links / icons) ---
+  --color-accent: var(--palette-10);
+  --color-accent-hover: var(--palette-60);
+  --color-accent-muted: color-mix(in srgb, var(--palette-10) 14%, transparent);
+  --color-accent-contrast: var(--palette-60);
+  --color-accent-hover-contrast: var(--palette-ink);
 
   // --- Status ---
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
-  --color-danger: #f87171;
-  --color-open: #34d399;
+  --color-success: #1f7a5c;
+  --color-warning: #b45309;
+  --color-danger: #b42318;
+  --color-open: #1f7a5c;
 
   // --- Type ---
   --font-display: 'Syne Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
@@ -79,10 +91,10 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 40px rgba(45, 212, 191, 0.12);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-ink) 10%, transparent);
+  --shadow-md: 0 8px 24px color-mix(in srgb, var(--palette-ink) 12%, transparent);
+  --shadow-lg: 0 24px 48px color-mix(in srgb, var(--palette-ink) 16%, transparent);
+  --shadow-glow: 0 0 40px color-mix(in srgb, var(--palette-10) 18%, transparent);
 
   // --- Motion ---
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -99,34 +111,38 @@
   --section-pad-x: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-[data-theme='light'] {
-  --color-bg: #f4f4f5;
-  --color-bg-elevated: #ffffff;
-  --color-bg-muted: #e4e4e7;
-  --color-surface: rgba(255, 255, 255, 0.78);
-  --color-surface-strong: rgba(255, 255, 255, 0.92);
-  --color-border: rgba(0, 0, 0, 0.08);
-  --color-border-strong: rgba(0, 0, 0, 0.14);
-  --color-grid: rgba(0, 0, 0, 0.05);
-  --color-glass: rgba(0, 0, 0, 0.02);
+[data-theme='dark'] {
+  // Same 4 colors, inverted roles:
+  // 60% ink page, 30% deep blue structure, 10% mid-teal accent, light text
+  --color-bg: var(--palette-ink);
+  --color-bg-elevated: color-mix(in srgb, var(--palette-10) 70%, var(--palette-ink));
+  --color-bg-muted: color-mix(in srgb, var(--palette-10) 45%, var(--palette-ink));
+  --color-surface: color-mix(in srgb, var(--palette-10) 55%, transparent);
+  --color-surface-strong: color-mix(in srgb, var(--palette-10) 78%, var(--palette-ink));
+  --color-surface-brand: var(--palette-10);
+  --color-border: color-mix(in srgb, var(--palette-60) 14%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--palette-60) 22%, transparent);
+  --color-grid: color-mix(in srgb, var(--palette-60) 08%, transparent);
+  --color-glass: color-mix(in srgb, var(--palette-60) 05%, transparent);
 
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-text-subtle: #71717a;
-  --color-text-inverse: #fafafa;
+  --color-text: var(--palette-60);
+  --color-text-muted: color-mix(in srgb, var(--palette-60) 72%, var(--palette-30));
+  --color-text-subtle: color-mix(in srgb, var(--palette-60) 55%, var(--palette-30));
+  --color-text-inverse: var(--palette-ink);
 
-  --color-accent: #0f766e;
-  --color-accent-hover: #0d9488;
-  --color-accent-muted: rgba(15, 118, 110, 0.12);
-  --color-accent-contrast: #f0fdfa;
+  --color-accent: var(--palette-30);
+  --color-accent-hover: var(--palette-60);
+  --color-accent-muted: color-mix(in srgb, var(--palette-30) 22%, transparent);
+  --color-accent-contrast: var(--palette-ink);
+  --color-accent-hover-contrast: var(--palette-ink);
 
-  --color-success: #059669;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-open: #059669;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-open: #34d399;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 40px rgba(15, 118, 110, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 40px color-mix(in srgb, var(--palette-30) 22%, transparent);
 }

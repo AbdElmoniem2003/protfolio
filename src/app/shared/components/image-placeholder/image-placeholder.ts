@@ -26,6 +26,8 @@ import { ImageZoomDirective } from '../../../core/directives/image-zoom.directiv
 export class ImagePlaceholder {
   readonly label = input('Image');
   readonly image = input('');
+  /** Devicon class shown when there is no image. */
+  readonly icon = input('');
   readonly aspect = input('1 / 1');
   /** `cover` for cards; `contain` for full screenshots without cropping. */
   readonly fit = input<'cover' | 'contain'>('cover');
@@ -52,6 +54,7 @@ export class ImagePlaceholder {
   });
 
   readonly hasImage = computed(() => !!this.src());
+  readonly hasIcon = computed(() => !this.hasImage() && !!this.icon().trim());
 
   readonly aspectRatio = computed(() => {
     if (this.hasImage() && this.fit() === 'contain') return null;

@@ -1,11 +1,12 @@
 <div
   class="ph"
   [class.ph--has-image]="hasImage()"
+  [class.ph--has-icon]="hasIcon()"
   [class.ph--contain]="fit() === 'contain'"
   [class.ph--clickable]="hasImage() && lightbox()"
   [style.aspect-ratio]="aspectRatio()"
   role="img"
-  [attr.aria-label]="hasImage() ? label() : label() + ' placeholder'"
+  [attr.aria-label]="hasImage() || hasIcon() ? label() : label() + ' placeholder'"
   (click)="openLightbox($event)"
   (keydown.enter)="openLightbox($event)"
   (keydown.space)="openLightbox($event)"
@@ -18,6 +19,12 @@
       [appLazyImage]="src()"
       [alt]="label()"
     />
+  } @else if (hasIcon()) {
+    <div class="ph__grid" aria-hidden="true"></div>
+    <div class="ph__icon" aria-hidden="true">
+      <i [class]="icon()"></i>
+      <span>{{ label() }}</span>
+    </div>
   } @else {
     <div class="ph__grid" aria-hidden="true"></div>
     <div class="ph__mark" aria-hidden="true">

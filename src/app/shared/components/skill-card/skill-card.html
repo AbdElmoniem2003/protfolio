@@ -1,0 +1,21 @@
+<button type="button" class="skill-card" (click)="open()">
+  <span class="skill-card__icon" aria-hidden="true">
+    @if (skill().icon) {
+      <i [class]="skill().icon"></i>
+    } @else {
+      <span class="skill-card__abbr">{{ skill().abbr }}</span>
+    }
+  </span>
+
+  <span class="skill-card__meta">
+    <span class="skill-card__name">{{ skill().name }}</span>
+    <span class="skill-card__badges">
+      @if (skill().status === 'learning') {
+        <span class="badge badge--learning">Learning</span>
+      }
+      @if (skill().featured) {
+        <span class="badge badge--open">Featured</span>
+      }
+    </span>
+  </span>
+</button>

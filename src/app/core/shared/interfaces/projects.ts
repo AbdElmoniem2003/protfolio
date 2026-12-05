@@ -7,6 +7,8 @@ export interface Project {
   link?: string;
   desc: string;
   image: string;
+  /** Devicon class used when `image` is empty (e.g. backend cards). */
+  icon?: string;
   featured: boolean;
   category: ProjectCategory;
   tags?: string[];
@@ -115,6 +117,8 @@ export const PROJECTS: Project[] = [
     slug: 'shopforge',
     desc: 'A secure e-commerce backend built on Express 5, with JWT authentication, refresh-token rotation, OTP email verification and Stripe payments, backed by tested cart logic.',
     image: '',
+    // Product mark: commerce API surface (not the Express runtime)
+    icon: 'devicon-swagger-plain colored',
     featured: true,
     category: 'backend',
     tags: ['Express', 'JWT', 'Stripe', 'Security', 'OTP'],
@@ -231,7 +235,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Tasky',
     slug: 'tasky',
-    link:"https://tasky-9pqaz0tvu-gp-2c77.vercel.app/",
+    link:"https://abdelmoniem-tasky.vercel.app/start",
     desc: 'A mobile task manager with local reminders, phone-number validation by country code, QR scanning, sharing, PDF export, and Bluetooth thermal printing. A web version is planned.',
     image: 'assets/images/projects/tasky/intro.png',
     featured: false,
@@ -285,6 +289,7 @@ export const PROJECTS: Project[] = [
   //   slug: 'ecommerce-rest-api',
   //   desc: 'A modular NestJS backend with 10+ feature modules, Redis caching, BullMQ queues and real-time admin updates over WebSockets, hardened with multi-tier rate limiting and Zod validation.',
   //   image: '',
+  //   icon: 'devicon-nestjs-original colored',
   //   featured: false,
   //   category: 'backend',
   //   repo: 'https://bitbucket.org/tasks2003/nest_project_01',
@@ -296,6 +301,8 @@ export const PROJECTS: Project[] = [
     slug: 'recall-ai',
     desc: 'An AI-powered API that turns images into text: upload up to three images per request and get cleanly formatted output from a Groq LLM, secured with JWT, rate limiting and Zod validation.',
     image: '',
+    // Product mark: image→text / vision pipeline (not the NestJS framework)
+    icon: 'devicon-opencv-plain colored',
     featured: false,
     category: 'backend',
     tags: ['AI', 'Groq', 'JWT', 'Zod', 'NestJS'],

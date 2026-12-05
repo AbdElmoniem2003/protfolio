@@ -108,6 +108,7 @@ ol {
 
     &:hover {
       background: var(--color-accent-hover);
+      color: var(--color-accent-hover-contrast);
       box-shadow: var(--shadow-glow);
     }
   }

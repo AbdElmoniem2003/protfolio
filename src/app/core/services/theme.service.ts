@@ -38,7 +38,7 @@ export class ThemeService {
   }
 
   private readInitial(): ThemeMode {
-    if (!this.isBrowser) return 'dark';
+    if (!this.isBrowser) return 'light';
 
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -47,6 +47,6 @@ export class ThemeService {
       // ignore
     }
 
-    return 'dark';
+    return 'light';
   }
 }

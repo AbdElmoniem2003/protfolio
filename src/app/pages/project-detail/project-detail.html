@@ -15,12 +15,13 @@
         </div>
       </header>
 
-      @if (project.image) {
+      @if (project.image || project.icon) {
         <div class="intro" appReveal>
           @for (_ of [project.slug]; track _) {
             <app-image-placeholder
               [label]="project.title"
               [image]="project.image"
+              [icon]="project.icon ?? ''"
               fit="contain"
             />
           }

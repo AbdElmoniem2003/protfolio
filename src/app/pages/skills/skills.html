@@ -2,7 +2,7 @@
   <div class="container">
     <h1 class="page-title">Skills</h1>
     <p class="page-lead">
-      Grouped by how I use them day to day. Learning badges mark tools I’m actively leveling up.
+      Grouped by how I use them day to day. Tap a skill for how I use it.
     </p>
 
     @if (learning.length) {
@@ -23,24 +23,17 @@
         <h2>{{ group.label }}</h2>
         <div class="group__grid">
           @for (skill of group.skills; track skill.name; let i = $index) {
-            <div class="skill" appReveal [appRevealDelay]="i * 30">
-              <div class="skill__icon">
-                @if (skill.icon) {
-                  <i [class]="skill.icon" aria-hidden="true"></i>
-                } @else {
-                  <span>{{ skill.abbr }}</span>
-                }
-              </div>
-              <div class="skill__meta">
-                <p>{{ skill.name }}</p>
-                @if (skill.status === 'learning') {
-                  <span class="badge badge--learning">Learning</span>
-                }
-              </div>
-            </div>
+            <app-skill-card
+              appReveal
+              [appRevealDelay]="i * 30"
+              [skill]="skill"
+              (opened)="openSkill($event)"
+            />
           }
         </div>
       </section>
     }
   </div>
 </section>
+
+<app-skill-detail [skill]="selectedSkill()" (closed)="closeSkill()" />

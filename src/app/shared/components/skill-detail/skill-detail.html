@@ -1,0 +1,98 @@
+@if (skill(); as current) {
+  <div
+    #dialog
+    class="skill-detail"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'skill-detail-title'"
+    (click)="onBackdrop($event)"
+  >
+    <div class="skill-detail__panel" (click)="$event.stopPropagation()">
+      <header class="skill-detail__header">
+        <div class="skill-detail__icon" aria-hidden="true">
+          @if (current.icon) {
+            <i [class]="current.icon"></i>
+          } @else {
+            <span>{{ current.abbr }}</span>
+          }
+        </div>
+
+        <div class="skill-detail__titles">
+          <p class="skill-detail__category">{{ categoryLabel() }}</p>
+          <h2 id="skill-detail-title">{{ current.name }}</h2>
+          <div class="skill-detail__badges">
+            @if (current.status === 'learning') {
+              <span class="badge badge--learning">Learning</span>
+            }
+            @if (current.featured) {
+              <span class="badge badge--open">Featured</span>
+            }
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="skill-detail__close"
+          aria-label="Close skill details"
+          (click)="close()"
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="skill-detail__body">
+        <p class="skill-detail__desc">{{ current.desc }}</p>
+
+        <p class="skill-detail__use">
+          <span class="skill-detail__label">Use case</span>
+          {{ current.useCase }}
+        </p>
+
+        @if (current.level || current.since) {
+          <dl class="skill-detail__facts">
+            @if (current.level) {
+              <div>
+                <dt>Level</dt>
+                <dd>{{ current.level }}</dd>
+              </div>
+            }
+            @if (current.since) {
+              <div>
+                <dt>Since</dt>
+                <dd>{{ current.since }}</dd>
+              </div>
+            }
+          </dl>
+        }
+
+        @if (projectLinks().length) {
+          <div class="skill-detail__projects">
+            <span class="skill-detail__label">Projects</span>
+            <ul>
+              @for (item of projectLinks(); track item.name) {
+                <li>
+                  @if (item.slug) {
+                    <a [routerLink]="['/projects', item.slug]" (click)="close()">{{ item.name }}</a>
+                  } @else {
+                    <span>{{ item.name }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (current.url) {
+          <a
+            class="btn btn--primary skill-detail__docs"
+            [href]="current.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open docs
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+}

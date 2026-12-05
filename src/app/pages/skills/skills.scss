@@ -31,6 +31,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
+  align-items: start;
 
   @media (min-width: 720px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -38,46 +39,5 @@
 
   @media (min-width: 1100px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.skill {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.skill__icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-muted);
-  flex-shrink: 0;
-
-  i {
-    font-size: 1.35rem;
-  }
-
-  span {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--color-accent);
-  }
-}
-
-.skill__meta {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 0;
-
-  p {
-    font-size: var(--text-sm);
-    overflow-wrap: anywhere;
   }
 }
