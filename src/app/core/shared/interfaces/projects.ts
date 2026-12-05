@@ -24,7 +24,7 @@ export interface Project {
 
 /**
  * Features shared by the e-commerce apps built at MDSoft
- * (Speedo, Miswake, Rayan Sweets, Abood Shopping, Blossom Store).
+ * (Salati, Miswake, Rayan Sweets, Abood Shopping, Blossom Store).
  * Each project adds its own items on top of these.
  */
 const STORE_APP_FEATURES: string[] = [
@@ -87,16 +87,16 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Speedo',
-    slug: 'speedo',
-    link: 'https://abdelmoniem-speedo.vercel.app',
+    title: 'Salati',
+    slug: 'salati',
+    link: 'https://abdelmoniem-salati.vercel.app',
     desc: 'A full e-commerce app with category and brand filtering, a favorites list, branches, and order statuses. It also exists as a mobile app, and this live website version runs on Cloudflare Workers.',
-    image: 'assets/images/projects/speedo/intro.png',
+    image: 'assets/images/projects/salati/intro.png',
     featured: true,
     category: 'web',
     tags: ['Angular', 'Ionic', 'Capacitor', 'E-commerce', 'Cloudflare Workers'],
     overview:
-      'Speedo is an e-commerce app with a full shopping flow: category and brand filtering, a favorites list, store branches, a local cart, and order statuses. It started as a mobile app using Capacitor plugins such as camera, geolocation, filesystem and push notifications, and it was deployed as a website on Cloudflare Workers so anyone can try it in a browser.',
+      'Salati is an e-commerce app with a full shopping flow: category and brand filtering, a favorites list, store branches, a local cart, and order statuses. It started as a mobile app using Capacitor plugins such as camera, geolocation, filesystem and push notifications, and it was deployed as a website on Cloudflare Workers so anyone can try it in a browser.',
     role: 'Designed and built the app: the shopping flows, local cart state, image caching, native plugin integration, and the deployment of the web version to Cloudflare Workers.',
     features: [...STORE_APP_FEATURES],
     highlights: [
@@ -106,10 +106,10 @@ export const PROJECTS: Project[] = [
     ],
     stack: [...STORE_APP_STACK, 'Cloudflare Workers'],
     gallery: [
-      'assets/images/projects/speedo/1.png',
-      'assets/images/projects/speedo/2.png',
-      'assets/images/projects/speedo/3.png',
-      'assets/images/projects/speedo/4.png',
+      'assets/images/projects/salati/1.png',
+      'assets/images/projects/salati/2.png',
+      'assets/images/projects/salati/3.png',
+      'assets/images/projects/salati/4.png',
     ],
   },
   {
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
     category: 'mobile',
     tags: ['Ionic', 'Capacitor', 'E-commerce', 'Play Store'],
     overview:
-      'Rayan Sweets is a storefront app for a sweets shop, published on Google Play. It follows the same proven architecture as Speedo, with category and brand filtering, a favorites list, store branches, a local cart, and order statuses.',
+      'Rayan Sweets is a storefront app for a sweets shop, published on Google Play. It follows the same proven architecture as Salati, with category and brand filtering, a favorites list, store branches, a local cart, and order statuses.',
     role: 'Built the Angular and Ionic client at MDSoft, including the shopping flows, native plugin integration and the Play Store build.',
     features: [...STORE_APP_FEATURES],
     highlights: [

@@ -14,9 +14,9 @@ Living document. The **Settled** section is the spec: do not change those decisi
 - [x] Deployed to Cloudflare Workers; all routes prerendered to static HTML
 - [x] Routes: `/`, `/projects`, `/projects/:slug`, `/about`, `/skills`, `/experience`, `/contact`
 - [x] Navbar (with mobile copy), footer, "Skip to content" link, social links (LinkedIn, GitHub `AbdElmoniem2003`, Bitbucket, Email)
-- [x] Home: hero ("Open to work" badge, location), stats strip, featured projects (Miswaky, Speedo, ShopForge), "More projects" row, skills teaser, experience teaser, contact call to action
+- [x] Home: hero ("Open to work" badge, location), stats strip, featured projects (Miswaky, Salati, ShopForge), "More projects" row, skills teaser, experience teaser, contact call to action
 - [x] `/projects`: grid with filter chips (All, Mobile apps, Backend APIs, Web), featured first; 8 projects listed
-- [x] `/projects/:slug`: case-study template (Overview, My role, Key features, Tech stack, Technical highlights, Previous/Next); Miswaky, Speedo and ShopForge confirmed
+- [x] `/projects/:slug`: case-study template (Overview, My role, Key features, Tech stack, Technical highlights, Previous/Next); Miswaky, Salati and ShopForge confirmed
 - [x] `/skills`: grouped skills, "Currently learning" callout, Learning badges on Docker and CI/CD
 - [x] `/experience`: MDSoft timeline with "Show more", education, languages
 - [x] `/about`: personal story text and contact links
@@ -47,7 +47,7 @@ Living document. The **Settled** section is the spec: do not change those decisi
 - [ ] Real phone check: hamburger drawer, tap targets, typing effect, no horizontal scroll
 - [ ] Theme toggle works and is remembered after reload; light theme contrast is readable
 - [ ] Reduced-motion setting stops animations
-- [ ] Click every external link (Play Store apps, Speedo, Bitbucket repos) and confirm no 404s
+- [ ] Click every external link (Play Store apps, Salati, Bitbucket repos) and confirm no 404s
 ### Phase 8: deployment automation
 - [x] CI pipeline that builds, prerenders and deploys on every push (Cloudflare Workers Builds, GitHub Actions or Bitbucket Pipelines). Once working, update the Docker and CI/CD skills from `learning` to `proficient` and add a CV bullet
 ## Settled
@@ -86,7 +86,7 @@ Living document. The **Settled** section is the spec: do not change those decisi
 Section order:
 1. Hero: name, title, one-line value statement, "Open to work" badge, buttons (View projects, Download CV)
 2. Stats strip: 2+ years, 4 e-commerce apps, 1 live on Google Play, 10+ API modules
-3. Featured projects: **Miswaky, Speedo, ShopForge** as large cards, then a smaller "More projects" row for the rest (E-Commerce REST API, Recall AI API, Tasky, Rayan Sweets, Abood Shopping, Blossom Store) with less visual weight
+3. Featured projects: **Miswaky, Salati, ShopForge** as large cards, then a smaller "More projects" row for the rest (E-Commerce REST API, Recall AI API, Tasky, Rayan Sweets, Abood Shopping, Blossom Store) with less visual weight
 4. Skills teaser: top 8 to 10 icons, link to `/skills`
 5. Experience teaser: MDSoft role in two lines, link to `/experience`
 6. Contact call to action: email and LinkedIn buttons

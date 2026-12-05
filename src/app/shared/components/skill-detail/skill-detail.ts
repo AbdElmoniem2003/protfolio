@@ -44,10 +44,14 @@ export class SkillDetail {
   });
 
   readonly projectLinks = computed(() => {
-    const names = this.skill()?.projects ?? [];
-    return names.map((name) => {
-      const match = PROJECTS.find((project) => project.title === name);
-      return match ? { name, slug: match.slug } : { name, slug: null as string | null };
+    const refs = this.skill()?.projects ?? [];
+    return refs.map((ref) => {
+      const match = PROJECTS.find(
+        (project) => project.slug === ref || project.title === ref,
+      );
+      return match
+        ? { name: match.title, slug: match.slug }
+        : { name: ref, slug: null as string | null };
     });
   });
 
