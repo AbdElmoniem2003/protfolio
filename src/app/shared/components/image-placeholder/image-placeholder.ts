@@ -56,10 +56,18 @@ export class ImagePlaceholder {
   readonly hasImage = computed(() => !!this.src());
   readonly hasIcon = computed(() => !this.hasImage() && !!this.icon().trim());
 
+  /**
+   * Fixed frame when aspect is useful. `contain` + default `1 / 1` stays fluid
+   * (intro images size to the asset). Gallery passes an explicit phone aspect.
+   */
   readonly aspectRatio = computed(() => {
-    if (this.hasImage() && this.fit() === 'contain') return null;
+    if (this.hasImage() && this.fit() === 'contain' && this.aspect() === '1 / 1') {
+      return null;
+    }
     return this.aspect();
   });
+
+  readonly hasFixedAspect = computed(() => !!this.aspectRatio());
 
   readonly downloadName = computed(() => {
     const path = this.src().split('?')[0];

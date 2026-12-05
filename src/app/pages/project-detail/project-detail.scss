@@ -96,9 +96,14 @@
 .gallery {
   display: grid;
   gap: var(--space-4);
+  align-items: stretch;
 
   @media (min-width: 720px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > * {
+    min-width: 0;
   }
 }
 
