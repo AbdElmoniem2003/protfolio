@@ -10,8 +10,8 @@
   overflow-x: clip;
   overflow-y: hidden;
   @include grid-bg;
-  padding-block: var(--space-8) var(--space-10);
-  padding-inline: var(--section-pad-x);
+  padding-block: calc(var(--nav-height)) var(--space-10);
+  padding-inline: 0;
 
   @media (max-width: 720px) {
     min-height: unset;
@@ -25,11 +25,9 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(
-      ellipse 50% 40% at 50% 35%,
+    radial-gradient(ellipse 50% 40% at 50% 35%,
       color-mix(in srgb, var(--palette-30) 16%, transparent),
-      transparent 70%
-    );
+      transparent 70%);
 }
 
 .hero__glow {
@@ -37,11 +35,9 @@
   width: min(28rem, 80vw);
   height: min(28rem, 80vw);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--palette-30) 22%, transparent),
-    transparent 65%
-  );
+  background: radial-gradient(circle,
+      color-mix(in srgb, var(--palette-30) 22%, transparent),
+      transparent 65%);
   left: 50%;
   top: 18%;
   translate: -50% 0;
@@ -55,25 +51,32 @@
 .hero__stage {
   position: relative;
   z-index: 1;
-  width: min(100%, 58rem);
+  width: 100%;
+  min-width: 0;
   margin-inline: auto;
 }
 
-.hero__track {
-  display: flex;
+.hero__swiper {
+  display: block;
+  position: relative;
   width: 100%;
-  transition: transform var(--duration-slow) var(--ease-out);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
+  height: auto;
 }
 
 .hero__slide {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
+  display: block;
+  width: calc(100% - 2em) !important;
+  height: auto;
+  margin-inline: 1em;
+  padding-block: 1rem 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+
+  &:not(.swiper-slide-active) {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
 }
 
 .folder {
@@ -202,8 +205,8 @@
     flex-direction: column;
     align-items: stretch;
 
-    > .btn,
-    > app-project-actions {
+    >.btn,
+    >app-project-actions {
       width: 100%;
     }
   }
@@ -232,16 +235,16 @@
 }
 
 .hero__controls {
-  margin-top: var(--space-6);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  width: 100%;
-
-  @media (min-width: 721px) {
-    margin-top: var(--space-8);
-  }
+  width: max-content;
 }
 
 .hero__arrow {
@@ -488,11 +491,9 @@
   padding: clamp(1.5rem, 4vw, 2.5rem);
   border-radius: var(--radius-xl);
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-elevated)),
-    var(--color-bg-elevated)
-  );
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--color-accent) 10%, var(--color-bg-elevated)),
+      var(--color-bg-elevated));
 
   @media (min-width: 800px) {
     grid-template-columns: 1fr auto;

@@ -7,6 +7,10 @@ import {
   computed,
   inject,
   signal,
+  ViewChild,
+  AfterViewInit,
+  CUSTOM_ELEMENTS_SCHEMA,
+  ElementRef,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -28,6 +32,14 @@ import { CountUpDirective } from '../../core/directives/count-up.directive';
 import { ImagePlaceholder } from '../../shared/components/image-placeholder/image-placeholder';
 import { AvatarInitials } from '../../shared/components/avatar-initials/avatar-initials';
 import { ProjectActions } from '../../shared/components/project-actions/project-actions';
+import { Swiper } from 'swiper';
+import { Autoplay, Navigation } from 'swiper/modules';
+import type { SwiperOptions } from 'swiper/types';
+import 'swiper/css';
+import 'swiper/css/autoplay';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { register } from 'swiper/element';
 
 type HeroSlide = { kind: 'intro' } | { kind: 'project'; project: Project };
 
@@ -45,8 +57,9 @@ type HeroSlide = { kind: 'intro' } | { kind: 'project'; project: Project };
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class Home implements OnInit, OnDestroy {
+export class Home implements OnInit, OnDestroy, AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   private readonly seo = inject(SeoService);
@@ -68,12 +81,38 @@ export class Home implements OnInit, OnDestroy {
     ...this.featured.map((project) => ({ kind: 'project' as const, project })),
   ]);
 
-  readonly activeIndex = signal(0);
   readonly typedRole = signal(this.profile.roles[0]);
   private roleIndex = 0;
-  private slideTimer?: ReturnType<typeof setInterval>;
   private typeTimeouts: ReturnType<typeof setTimeout>[] = [];
-  private paused = false;
+
+  @ViewChild('swiperContainer') swiperContainer?: ElementRef<HTMLElement>;
+  swiperInstance?: Swiper;
+  activeSlideIndex = signal(0);
+
+  swiperConfig: SwiperOptions = {
+    modules: [Autoplay, Navigation],
+    slidesPerView: 'auto',
+    centeredSlides: true,
+    spaceBetween: 24,
+    loop: true,
+    speed: 600,
+    autoplay: {
+      delay: 5200,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    navigation: {
+      nextEl: '.hero__arrow-next',
+      prevEl: '.hero__arrow-prev',
+    },
+    a11y: {
+      prevSlideMessage: 'Previous slide',
+      nextSlideMessage: 'Next slide',
+      firstSlideMessage: 'This is the first slide',
+      lastSlideMessage: 'This is the last slide',
+      paginationBulletMessage: 'Go to slide {{index}}',
+    }, init: true
+  };
 
   ngOnInit(): void {
     this.seo.set({
@@ -92,61 +131,60 @@ export class Home implements OnInit, OnDestroy {
 
     if (!isPlatformBrowser(this.platformId)) return;
 
+    register();
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
       this.cycleRoles();
-      this.startAutoplay();
     }
 
     this.destroyRef.onDestroy(() => {
-      clearInterval(this.slideTimer);
       this.typeTimeouts.forEach(clearTimeout);
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    if (this.swiperContainer) {
+      const el = this.swiperContainer.nativeElement as unknown as HTMLElement & {
+        swiper?: Swiper;
+      };
+      if (el.swiper) {
+        this.swiperInstance = el.swiper;
+      } else {
+        this.swiperInstance = new Swiper(el, this.swiperConfig);
+      }
+
+      this.swiperInstance.on('slideChange', () => this.onSlideChange());
+      this.onSlideChange();
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        this.swiperInstance.params.autoplay = { enabled: false };
+        this.swiperInstance.autoplay?.stop();
+      }
+    }
   }
 
   ngOnDestroy(): void {
     this.seo.clearPersonJsonLd();
   }
 
+  onSlideChange(): void {
+    if (this.swiperInstance) {
+      this.activeSlideIndex.set(this.swiperInstance.realIndex);
+    }
+  }
+
+  goToDot(i: number): void {
+    this.swiperInstance?.slideToLoop(i);
+  }
+
   private socialsForSchema(): string[] {
     return SOCIAL_LINKS.filter((link) =>
       ['LinkedIn', 'GitHub', 'Bitbucket'].includes(link.label),
     ).map((link) => link.url);
-  }
-
-  goTo(index: number): void {
-    const total = this.slides().length;
-    this.activeIndex.set((index + total) % total);
-    this.restartAutoplay();
-  }
-
-  next(): void {
-    this.goTo(this.activeIndex() + 1);
-  }
-
-  prev(): void {
-    this.goTo(this.activeIndex() - 1);
-  }
-
-  pause(): void {
-    this.paused = true;
-  }
-
-  resume(): void {
-    this.paused = false;
-  }
-
-  private startAutoplay(): void {
-    clearInterval(this.slideTimer);
-    this.slideTimer = setInterval(() => {
-      if (!this.paused) this.next();
-    }, 5200);
-  }
-
-  private restartAutoplay(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    this.startAutoplay();
   }
 
   private cycleRoles(): void {

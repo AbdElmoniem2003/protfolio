@@ -57,7 +57,7 @@ export const PROFILE: Profile = {
     'I ship end-to-end products — from Play Store mobile apps to secure, maintainable REST APIs.',
   openToWork: true,
   email: 'elmoniemabd0@gmail.com',
-  location: 'Mansoura, Egypt',
+  location: 'Mit Ghamer, Egypt',
   cvUrl: CV_URL,
   about: [
     'I am a product-minded full-stack engineer who cares about the whole path from idea to release. At MDSoft I build e-commerce experiences with Angular, Ionic and Capacitor, and the NestJS/Express APIs that keep them reliable in production.',
