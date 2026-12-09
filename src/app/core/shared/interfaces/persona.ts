@@ -14,6 +14,13 @@ export interface Education {
   expected: string;
 }
 
+export interface Certification {
+  title: string;
+  issuer: string;
+  period: string;
+  hours: number;
+}
+
 export interface SocialLink {
   label: string;
   url: string;
@@ -91,6 +98,21 @@ export const EDUCATION: Education[] = [
     school: 'Zagazig University',
     faculty: 'Faculty of Engineering',
     expected: '2027',
+  },
+];
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    title: 'Machine Learning',
+    issuer: 'National Telecommunication Institute (NTI), ITIDA',
+    period: 'Aug - Sep 2026',
+    hours: 120,
+  },
+  {
+    title: 'Web Designer',
+    issuer: 'National Telecommunication Institute (NTI), ITIDA',
+    period: 'Aug - Sep 2025',
+    hours: 120,
   },
 ];
 
