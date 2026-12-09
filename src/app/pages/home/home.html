@@ -82,42 +82,54 @@
 
 <section class="section projects-teaser" data-section="projects" appReveal>
   <div class="container">
-    <div class="section-head">
-      <h2>Featured work</h2>
-      <p>Proof first — the three projects recruiters should see before the rest.</p>
-    </div>
+    <div class="projects-block">
+      <div class="section-head">
+        <h2>Featured</h2>
+        <p>Proof first — the three projects recruiters should see before the rest.</p>
+      </div>
 
-    <div class="featured-grid">
-      @for (project of featured; track project.slug; let i = $index) {
-      <article class="featured-card" appTilt appReveal [appRevealDelay]="i * 80">
-        <a class="featured-card__link" [routerLink]="['/projects', project.slug]">
-          <app-image-placeholder [label]="project.title" [image]="project.image" [icon]="project.icon ?? ''"
-            aspect="16 / 10" [lightbox]="false" />
-          <div class="featured-card__body">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.desc }}</p>
-            <span class="featured-card__cta">View case study →</span>
-          </div>
-        </a>
-        <app-project-actions [project]="project" liveTone="ghost" />
-      </article>
-      }
-    </div>
-
-    <div class="more-row" appReveal>
-      <h3 class="more-row__title">More projects</h3>
-      <div class="more-row__list">
-        @for (project of moreProjects; track project.slug) {
-        <div class="more-chip">
-          <a class="more-chip__link" [routerLink]="['/projects', project.slug]">
-            <span>{{ project.title }}</span>
-            <span class="more-chip__cat">{{ project.category }}</span>
+      <div class="featured-grid">
+        @for (project of featured; track project.slug; let i = $index) {
+        <article class="featured-card" appTilt appReveal [appRevealDelay]="i * 80">
+          <a class="featured-card__link" [routerLink]="['/projects', project.slug]">
+            <app-image-placeholder [label]="project.title" [image]="project.image" [icon]="project.icon ?? ''"
+              aspect="16 / 10" [lightbox]="false" />
+            <div class="featured-card__body">
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.desc }}</p>
+              <span class="featured-card__cta">View case study →</span>
+            </div>
           </a>
           <app-project-actions [project]="project" liveTone="ghost" />
-        </div>
+        </article>
         }
       </div>
-      <a routerLink="/projects" class="btn btn--soft">Browse all projects</a>
+    </div>
+
+    <div class="projects-block" appReveal>
+      <div class="section-head">
+        <h2>More projects</h2>
+        <p>Additional work across product, tooling, and experiments.</p>
+      </div>
+
+      <div class="featured-grid">
+        @for (project of moreProjects; track project.slug; let i = $index) {
+        <article class="featured-card" appTilt appReveal [appRevealDelay]="i * 80">
+          <a class="featured-card__link" [routerLink]="['/projects', project.slug]">
+            <app-image-placeholder [label]="project.title" [image]="project.image" [icon]="project.icon ?? ''"
+              aspect="16 / 10" [lightbox]="false" />
+            <div class="featured-card__body">
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.desc }}</p>
+              <span class="featured-card__cta">View case study →</span>
+            </div>
+          </a>
+          <app-project-actions [project]="project" liveTone="ghost" />
+        </article>
+        }
+      </div>
+
+      <a routerLink="/projects" class="btn btn--soft projects-block__cta">Browse all projects</a>
     </div>
   </div>
 </section>
