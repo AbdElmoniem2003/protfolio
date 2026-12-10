@@ -55,6 +55,7 @@
 }
 
 @mixin section {
-  padding-block: var(--section-pad-y);
+  padding-block: 0;
+  // padding-block: var(--section-pad-y);
   padding-inline: var(--section-pad-x);
 }
