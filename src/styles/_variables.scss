@@ -50,7 +50,7 @@
   --color-open: #1f7a5c;
 
   // --- Type ---
-  --font-display: 'Syne Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --font-display:  'Noto Sans Arabic Variable', system-ui, sans-serif;
   --font-sans: 'Outfit Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
@@ -105,6 +105,9 @@
 
   // --- Layout ---
   --nav-height: 4.5rem;
+  /** Clearance under the fixed navbar before page content starts. */
+  --nav-gap: 1rem;
+  --nav-offset: calc(var(--nav-height) + var(--nav-gap));
   --container: 72rem;
   --container-narrow: 42rem;
   --section-pad-y: clamp(2rem, 10vw, 4rem);

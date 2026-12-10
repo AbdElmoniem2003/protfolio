@@ -4,6 +4,7 @@
   [class.ph--has-icon]="hasIcon()"
   [class.ph--contain]="fit() === 'contain'"
   [class.ph--fixed-aspect]="hasFixedAspect()"
+  [class.ph--fluid]="hasImage() && !hasFixedAspect()"
   [class.ph--clickable]="hasImage() && lightbox()"
   [style.aspect-ratio]="aspectRatio()"
   role="img"
@@ -15,10 +16,12 @@
 >
   @if (hasImage()) {
     <img
+      #shot
       class="ph__img"
       [class.ph__img--contain]="fit() === 'contain'"
       [appLazyImage]="src()"
       [alt]="label()"
+      (load)="onImageLoad($event)"
     />
   } @else if (hasIcon()) {
     <div class="ph__grid" aria-hidden="true"></div>

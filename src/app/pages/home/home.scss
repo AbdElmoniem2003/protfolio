@@ -3,14 +3,14 @@
 
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-offset));
   display: grid;
   align-items: center;
   justify-items: center;
   overflow-x: clip;
   overflow-y: hidden;
   @include grid-bg;
-  padding-block: calc(var(--nav-height)) var(--space-10);
+  padding-block: var(--space-4) var(--space-10);
   padding-inline: 0;
 
   @media (max-width: 720px) {

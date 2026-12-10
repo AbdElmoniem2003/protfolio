@@ -1,0 +1,19 @@
+<div
+  class="side-menu__backdrop"
+  [class.is-visible]="progress() > 0.02"
+  [attr.aria-hidden]="progress() < 0.98"
+  (click)="onBackdropClick()"
+></div>
+
+<aside
+  #panel
+  class="side-menu__panel"
+  role="navigation"
+  [attr.aria-label]="'Site menu'"
+  [attr.aria-hidden]="progress() < 0.98"
+  [style.max-width]="maxWidth()"
+>
+  <div class="side-menu__inner">
+    <ng-content />
+  </div>
+</aside>

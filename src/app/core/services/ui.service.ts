@@ -1,20 +1,25 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
+import { MenuController } from './menu-controller.service';
 
 @Injectable({ providedIn: 'root' })
 export class UiService {
-  readonly mobileMenuOpen = signal(false);
+  private readonly menus = inject(MenuController);
+
+  /** @deprecated Prefer MenuController — kept so existing calls keep working. */
+  readonly mobileMenuOpen = this.menus.anyOpen;
+
   readonly experienceExpanded = signal(false);
 
   openMenu(): void {
-    this.mobileMenuOpen.set(true);
+    this.menus.open('main');
   }
 
   closeMenu(): void {
-    this.mobileMenuOpen.set(false);
+    this.menus.close('main');
   }
 
   toggleMenu(): void {
-    this.mobileMenuOpen.update((open) => !open);
+    this.menus.toggle('main');
   }
 
   toggleExperienceExpanded(): void {

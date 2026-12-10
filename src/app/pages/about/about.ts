@@ -1,15 +1,16 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CV_URL, PROFILE, SOCIAL_LINKS } from '../../core/shared';
+import { PROFILE, SOCIAL_LINKS } from '../../core/shared';
 import { SITE_NAME } from '../../core/config/site';
 import { SeoService } from '../../core/services/seo.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 import { AvatarInitials } from '../../shared/components/avatar-initials/avatar-initials';
+import { CvDownloads } from '../../shared/components/cv-downloads/cv-downloads';
 
 @Component({
   selector: 'app-about-page',
   standalone: true,
-  imports: [RouterLink, RevealDirective, AvatarInitials],
+  imports: [RouterLink, RevealDirective, AvatarInitials, CvDownloads],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })
@@ -17,7 +18,6 @@ export class AboutPage implements OnInit {
   private readonly seo = inject(SeoService);
 
   readonly profile = PROFILE;
-  readonly cvUrl = CV_URL;
   readonly socials = SOCIAL_LINKS;
 
   ngOnInit(): void {

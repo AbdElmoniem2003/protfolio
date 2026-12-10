@@ -1,5 +1,5 @@
 @mixin container($max: var(--container)) {
-  width: min(100% - (var(--section-pad-x) * 2), #{$max});
+  // width: min(100% - (var(--section-pad-x) * 2), #{$max});
   margin-inline: auto;
 }
 

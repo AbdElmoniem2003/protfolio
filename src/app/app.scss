@@ -4,9 +4,19 @@
   flex-direction: column;
 }
 
+app-navbar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
 .shell {
   flex: 1;
   width: 100%;
+  /* One place for navbar clearance + 16px gap — all routes inherit this. */
+  padding-top: var(--nav-offset);
 }
 
 .skip-link {
@@ -23,10 +33,4 @@
   &:focus {
     top: var(--space-4);
   }
-}
-
-app-navbar { 
-  position: fixed;
-  width: 100%;
-  z-index: 5;
 }

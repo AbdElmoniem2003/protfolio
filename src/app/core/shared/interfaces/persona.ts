@@ -47,11 +47,34 @@ export interface Profile {
   email: string;
   location: string;
   cvUrl: string;
+  /** Portrait photo under src/assets (served as /assets/...). */
+  photo: string;
   about: string[];
 }
 
-// TODO: place your real CV PDF at src/assets/cv.pdf (build copies it to /assets/cv.pdf).
-export const CV_URL = '/assets/cv.pdf';
+export interface CvLink {
+  label: string;
+  /** Path of the PDF inside src/assets (the build copies it to /assets/...). */
+  url: string;
+  /** File name the visitor gets when downloading. */
+  filename: string;
+}
+
+export const CV_LINKS: CvLink[] = [
+  {
+    label: 'Front-End CV',
+    url: '/assets/ABDELMONIEM_IBRAHIM_Angular_Frontend_CV.pdf',
+    filename: 'ABDELMONIEM_IBRAHIM_Angular_Frontend_CV.pdf',
+  },
+  {
+    label: 'Back-End CV',
+    url: '/assets/ABDELMONIEM_IBRAHIM_Backend_Engineer_CV.pdf',
+    filename: 'ABDELMONIEM_IBRAHIM_Backend_Engineer_CV.pdf',
+  },
+];
+
+/** @deprecated Prefer CV_LINKS — kept for PROFILE.cvUrl compatibility. */
+export const CV_URL = CV_LINKS[0].url;
 
 //   ###############################################################################
 
@@ -66,6 +89,7 @@ export const PROFILE: Profile = {
   email: 'elmoniemabd0@gmail.com',
   location: 'Mit Ghamer, Egypt',
   cvUrl: CV_URL,
+  photo: '/assets/images/Me.png',
   about: [
     'I am a product-minded full-stack engineer who cares about the whole path from idea to release. At MDSoft I build e-commerce experiences with Angular, Ionic and Capacitor, and the NestJS/Express APIs that keep them reliable in production.',
     'What I care about most is secure, maintainable systems: clear modules, hardened endpoints, thoughtful auth, and UIs that stay fast for real users. I like owning problems end-to-end — architecture, implementation, and the last mile of polish.',

@@ -1,7 +1,7 @@
 <header class="nav">
   <div class="nav__inner">
-    <a routerLink="/" class="nav__brand" (click)="ui.closeMenu()">
-      <span class="nav__mark" aria-hidden="true">AI</span>
+    <a routerLink="/" class="nav__brand" (click)="menu.close('main')">
+      <img class="nav__mark" [src]="profile.photo" [alt]="profile.name" width="32" height="32" />
       <span class="nav__name">{{ profile.shortName }}</span>
     </a>
 
@@ -40,39 +40,47 @@
       <button
         type="button"
         class="nav__burger"
-        (click)="ui.toggleMenu()"
-        [attr.aria-expanded]="ui.mobileMenuOpen()"
-        aria-controls="mobile-drawer"
-        aria-label="Toggle menu"
+        [class.is-open]="menuOpen()"
+        (click)="menu.toggle('main')"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="main-side-menu"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
       >
-        <span></span>
-        <span></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </button>
     </div>
   </div>
-
-  <div
-    id="mobile-drawer"
-    class="nav__drawer"
-    [class.is-open]="ui.mobileMenuOpen()"
-    [attr.aria-hidden]="!ui.mobileMenuOpen()"
-  >
-    <nav class="nav__drawer-links" aria-label="Mobile">
-      @for (link of links; track link.path) {
-        <a
-          [routerLink]="link.path"
-          routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-          class="nav__drawer-link"
-          (click)="ui.closeMenu()"
-        >
-          {{ link.label }}
-        </a>
-      }
-    </nav>
-  </div>
 </header>
 
-@if (ui.mobileMenuOpen()) {
-  <button type="button" class="nav__scrim" aria-label="Close menu" (click)="ui.closeMenu()"></button>
-}
+<app-side-menu menuId="main" contentId="main" side="end" [swipeGesture]="true">
+  <div class="nav-menu__top">
+    <p class="nav-menu__eyebrow">Menu</p>
+    <button type="button" class="nav-menu__close" (click)="menu.close('main')" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <nav id="main-side-menu" class="nav-menu__links" aria-label="Mobile">
+    @for (link of links; track link.path; let i = $index) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        class="nav-menu__link"
+        (click)="menu.close('main')"
+      >
+        <span class="nav-menu__index">{{ i + 1 | number: '2.0-0' }}</span>
+        <span class="nav-menu__label">{{ link.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="nav-menu__foot">
+    <p class="nav-menu__role">{{ profile.title }}</p>
+    <p class="nav-menu__place">{{ profile.location }}</p>
+  </div>
+</app-side-menu>

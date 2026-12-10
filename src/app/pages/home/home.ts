@@ -15,7 +15,6 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
-  CV_URL,
   EXPERIENCE,
   PROFILE,
   PROJECTS,
@@ -32,6 +31,7 @@ import { CountUpDirective } from '../../core/directives/count-up.directive';
 import { ImagePlaceholder } from '../../shared/components/image-placeholder/image-placeholder';
 import { AvatarInitials } from '../../shared/components/avatar-initials/avatar-initials';
 import { ProjectActions } from '../../shared/components/project-actions/project-actions';
+import { CvDownloads } from '../../shared/components/cv-downloads/cv-downloads';
 import { Swiper } from 'swiper';
 import { Autoplay, Navigation } from 'swiper/modules';
 import type { SwiperOptions } from 'swiper/types';
@@ -54,6 +54,7 @@ type HeroSlide = { kind: 'intro' } | { kind: 'project'; project: Project };
     ImagePlaceholder,
     AvatarInitials,
     ProjectActions,
+    CvDownloads,
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss',
@@ -65,7 +66,6 @@ export class Home implements OnInit, OnDestroy, AfterViewInit {
   private readonly seo = inject(SeoService);
 
   readonly profile = PROFILE;
-  readonly cvUrl = CV_URL;
   readonly stats = STATS;
   readonly experience = EXPERIENCE[0];
   readonly linkedIn = SOCIAL_LINKS.find((s) => s.label === 'LinkedIn')!;

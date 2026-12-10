@@ -1,3 +1,7 @@
 <div class="avatar" role="img" [attr.aria-label]="label()">
-  <span class="avatar__mono" aria-hidden="true">{{ initials() }}</span>
+  @if (photoSrc()) {
+    <img class="avatar__img" [src]="photoSrc()" [alt]="label()" width="400" height="400" />
+  } @else {
+    <span class="avatar__mono" aria-hidden="true">{{ initials() }}</span>
+  }
 </div>

@@ -28,9 +28,13 @@ export class ImagePlaceholder {
   readonly image = input('');
   /** Devicon class shown when there is no image. */
   readonly icon = input('');
-  readonly aspect = input('1 / 1');
-  /** `cover` for cards; `contain` for full screenshots without cropping. */
-  readonly fit = input<'cover' | 'contain'>('cover');
+  /**
+   * CSS aspect-ratio, or `auto` to match the loaded image (tall or wide).
+   * Icon / empty placeholders fall back to 16 / 10 when `auto`.
+   */
+  readonly aspect = input('auto');
+  /** `cover` crops to the frame; `contain` shows the full shot. */
+  readonly fit = input<'cover' | 'contain'>('contain');
   /** When false, click does not open the lightbox. */
   readonly lightbox = input(true);
 
@@ -40,10 +44,13 @@ export class ImagePlaceholder {
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private readonly lightboxEl = viewChild<ElementRef<HTMLElement>>('lightbox');
+  private readonly shotEl = viewChild<ElementRef<HTMLImageElement>>('shot');
   private readonly zoom = viewChild(ImageZoomDirective);
 
   readonly open = signal(false);
   readonly downloading = signal(false);
+  /** Set from the image's natural size when aspect is `auto`. */
+  private readonly naturalAspect = signal<string | null>(null);
 
   /** Absolute asset path so nested routes like /projects still resolve correctly. */
   readonly src = computed(() => {
@@ -55,15 +62,26 @@ export class ImagePlaceholder {
 
   readonly hasImage = computed(() => !!this.src());
   readonly hasIcon = computed(() => !this.hasImage() && !!this.icon().trim());
+  readonly isAutoAspect = computed(() => this.aspect().trim().toLowerCase() === 'auto');
 
   /**
-   * Fixed frame when aspect is useful. `contain` + default `1 / 1` stays fluid
-   * (intro images size to the asset). Gallery passes an explicit phone aspect.
+   * Frame ratio for the box. `auto` follows the bitmap once loaded so portrait
+   * phone shots and landscape intros both keep their real proportions.
    */
   readonly aspectRatio = computed(() => {
-    if (this.hasImage() && this.fit() === 'contain' && this.aspect() === '1 / 1') {
-      return null;
+    if (!this.hasImage()) {
+      return this.isAutoAspect() ? '16 / 10' : this.aspect();
     }
+
+    if (this.isAutoAspect()) {
+      return this.naturalAspect();
+    }
+
+    // Explicit 1 / 1 + contain: prefer natural size when known, else fluid.
+    if (this.fit() === 'contain' && this.aspect().trim() === '1 / 1') {
+      return this.naturalAspect();
+    }
+
     return this.aspect();
   });
 
@@ -76,14 +94,22 @@ export class ImagePlaceholder {
   });
 
   constructor() {
-    // Close lightbox when the bound image changes (project pager reuse).
-    // Do not track `open` — otherwise opening the dialog would immediately close it.
+    // Reset measured ratio (and close lightbox) when the bound image changes.
     effect(() => {
       this.src();
       this.label();
       untracked(() => {
+        this.naturalAspect.set(null);
         if (this.open()) this.open.set(false);
       });
+    });
+
+    // Cached bitmaps can be `complete` before `(load)` binds — still measure them.
+    afterRenderEffect(() => {
+      const img = this.shotEl()?.nativeElement;
+      if (img?.complete && img.naturalWidth && img.naturalHeight) {
+        this.measureImage(img);
+      }
     });
 
     // Escape transformed ancestors (e.g. appTilt) by portaling the dialog to <body>.
@@ -121,6 +147,17 @@ export class ImagePlaceholder {
         if (this.document.body) this.document.body.style.overflow = '';
       });
     }
+  }
+
+  onImageLoad(event: Event): void {
+    this.measureImage(event.target as HTMLImageElement);
+  }
+
+  private measureImage(img: HTMLImageElement | null | undefined): void {
+    if (!img?.naturalWidth || !img.naturalHeight) return;
+    const next = `${img.naturalWidth} / ${img.naturalHeight}`;
+    if (this.naturalAspect() === next) return;
+    this.naturalAspect.set(next);
   }
 
   openLightbox(event: Event): void {

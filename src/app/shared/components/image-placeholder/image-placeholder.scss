@@ -44,15 +44,40 @@
 
 .ph__img--contain {
   height: auto;
+  max-height: min(70vh, 40rem);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
   object-fit: contain;
 }
 
+/* Before natural ratio is known: size to the bitmap, no crop. */
+.ph--fluid {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+
+  .ph__img,
+  .ph__img--contain {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(70vh, 40rem);
+    object-fit: contain;
+  }
+}
+
+/* After load (or explicit ratio): frame matches the image; contain fills it. */
 .ph--fixed-aspect {
   .ph__img--contain {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
     object-fit: contain;
     object-position: center;
   }

@@ -1,0 +1,7 @@
+<div class="cv-downloads">
+  @for (cv of links; track cv.url) {
+    <a [class]="btnClass()" [href]="cv.url" [attr.download]="cv.filename">
+      {{ cv.label }}
+    </a>
+  }
+</div>
