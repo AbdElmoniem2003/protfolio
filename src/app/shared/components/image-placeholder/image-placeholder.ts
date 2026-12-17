@@ -112,7 +112,7 @@ export class ImagePlaceholder {
       }
     });
 
-    // Escape transformed ancestors (e.g. appTilt) by portaling the dialog to <body>.
+    // Escape transformed ancestors by portaling the dialog to <body>.
     afterRenderEffect(() => {
       if (!this.isBrowser || !this.open()) return;
       const el = this.lightboxEl()?.nativeElement;

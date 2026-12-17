@@ -10,14 +10,6 @@
   -webkit-backdrop-filter: blur(var(--glass-blur));
 }
 
-@mixin grid-bg {
-  background-color: var(--color-bg);
-  background-image:
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 3.5rem 3.5rem;
-}
-
 @mixin focus-ring {
   outline: 2px solid transparent;
   outline-offset: 2px;

@@ -47,7 +47,7 @@ export class RevealDirective implements OnInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px -2% 0px' },
     );
 
     this.observer.observe(node);

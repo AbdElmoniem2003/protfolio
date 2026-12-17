@@ -4,7 +4,6 @@ import { PROJECTS, ProjectCategory } from '../../core/shared';
 import { SITE_NAME } from '../../core/config/site';
 import { SeoService } from '../../core/services/seo.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
-import { TiltDirective } from '../../core/directives/tilt.directive';
 import { ImagePlaceholder } from '../../shared/components/image-placeholder/image-placeholder';
 import { ProjectActions } from '../../shared/components/project-actions/project-actions';
 
@@ -13,7 +12,7 @@ type Filter = 'all' | ProjectCategory;
 @Component({
   selector: 'app-projects-page',
   standalone: true,
-  imports: [RouterLink, RevealDirective, TiltDirective, ImagePlaceholder, ProjectActions],
+  imports: [RouterLink, RevealDirective, ImagePlaceholder, ProjectActions],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })

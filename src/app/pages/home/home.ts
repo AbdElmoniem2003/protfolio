@@ -26,7 +26,6 @@ import {
 import { SITE_NAME, SITE_URL } from '../../core/config/site';
 import { SeoService } from '../../core/services/seo.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
-import { TiltDirective } from '../../core/directives/tilt.directive';
 import { CountUpDirective } from '../../core/directives/count-up.directive';
 import { ImagePlaceholder } from '../../shared/components/image-placeholder/image-placeholder';
 import { AvatarInitials } from '../../shared/components/avatar-initials/avatar-initials';
@@ -49,7 +48,6 @@ type HeroSlide = { kind: 'intro' } | { kind: 'project'; project: Project };
   imports: [
     RouterLink,
     RevealDirective,
-    TiltDirective,
     CountUpDirective,
     ImagePlaceholder,
     AvatarInitials,
