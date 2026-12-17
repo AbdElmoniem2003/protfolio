@@ -2,4 +2,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+
+  .btn--ghost {
+    background: color-mix(in srgb, var(--color-bg-elevated) 85%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border-strong));
+    color: var(--color-text);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-accent-contrast);
+    }
+  }
 }

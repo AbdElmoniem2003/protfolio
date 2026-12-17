@@ -37,16 +37,16 @@
 
   // --- Accent (10% — CTAs / links / icons) ---
   --color-accent: var(--palette-10);
-  --color-accent-hover: var(--palette-60);
-  --color-accent-muted: color-mix(in srgb, var(--palette-10) 14%, transparent);
+  --color-accent-hover: color-mix(in srgb, var(--palette-10) 82%, var(--palette-ink));
+  --color-accent-muted: color-mix(in srgb, var(--palette-10) 18%, transparent);
   --color-accent-contrast: var(--palette-60);
-  --color-accent-hover-contrast: var(--palette-ink);
+  --color-accent-hover-contrast: #ffffff;
 
   // --- Status ---
-  --color-success: #1f7a5c;
-  --color-warning: #b45309;
+  --color-success: #0f6b4a;
+  --color-warning: #a14407;
   --color-danger: #b42318;
-  --color-open: #1f7a5c;
+  --color-open: #0f6b4a;
 
   // --- Type ---
   --font-display:  'Noto Sans Arabic Variable', system-ui, sans-serif;

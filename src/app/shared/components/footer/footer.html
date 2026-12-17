@@ -7,9 +7,28 @@
 
     <div class="footer__links">
       @for (social of socials; track social.label) {
-        <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>
+        <a
+          [href]="social.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="social.label"
+          [title]="social.label"
+        >
+          @if (social.icon) {
+            <i [class]="social.icon" aria-hidden="true"></i>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+          }
+        </a>
       }
-      <a routerLink="/contact">Contact</a>
+      <a routerLink="/contact" aria-label="Contact" title="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      </a>
     </div>
 
     <p class="footer__copy">© {{ year }} {{ profile.shortName }}. Built with Angular.</p>
